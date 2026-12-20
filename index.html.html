@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive Korean – Elementary 1 · Cozy Sage Workbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f2eb;
+      --paper: #fffdf9;
+      --surface: #fffefa;
+      --border: #e8ddd0;
+      --sage: #718675;
+      --sage-deep: #46594d;
+      --sage-tint: #edf1e9;
+      --text: #4b5148;
+      --muted: #827d70;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 2%, rgba(231, 215, 196, .34), transparent 30rem),
+        radial-gradient(ellipse at 96% 18%, rgba(220, 229, 215, .48), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      letter-spacing: -.012em;
+    }
+
+    .font-kr {
+      font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .sage-card {
+      background: rgba(255, 253, 249, .94);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 38px -25px rgba(86, 73, 57, .28), 0 2px 8px rgba(86, 73, 57, .035);
+      backdrop-filter: blur(8px);
+    }
+
+    /* A soft, warm Korean stationery-inspired finish */
+    header { box-shadow: 0 5px 24px rgba(83, 72, 57, .045); }
+    button, input { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    button { letter-spacing: -.015em; }
+    button:hover { filter: saturate(1.04); }
+    button:active { transform: translateY(1px); }
+    input, .trans-input, .fill-input {
+      border-color: #e5d9cc !important;
+      background-color: #fffefa !important;
+      color: #4b5148;
+    }
+    input:focus, .trans-input:focus, .fill-input:focus {
+      border-color: #9aaa98 !important;
+      box-shadow: 0 0 0 3px rgba(143, 164, 143, .18) !important;
+      outline: none;
+    }
+    table tbody tr { transition: background-color .16s ease; }
+    table tbody tr:hover { background: #f8f5ef; }
+    .custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #d2c7b8; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f4eee6; border-radius: 999px; }
+    ::selection { background: #dce7d9; color: #46594d; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #b8ccb9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #ecf2ec;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-white border border-[#b8ccb9] px-4 py-3 shadow-lg text-sm text-[#2f4338] flex items-center gap-2.5">
+    <span aria-hidden="true">🌿</span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#fbfcf9]/95 backdrop-blur border-b border-[#d7e3d8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="drawerToggleBtn" type="button" class="lg:hidden rounded-xl border border-[#d7e3d8] bg-white px-3 py-2 text-xs font-bold text-[#344a3f]">
+          ☰ Lessons
+        </button>
+        <div class="w-10 h-10 rounded-2xl bg-[#e6efe8] border border-[#c8dacb] flex items-center justify-center text-lg shrink-0">
+          🍃
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-[#344a3f] truncate">
+            Comprehensive Korean – Elementary 1
+          </h1>
+          <p class="text-xs text-[#5b7265] truncate">
+            Lessons 1–15 · 50 Quiz · 70 Translation · 30 Listening · 30 Fill-in · 50 Conversations
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap flex-1 sm:flex-initial justify-end">
+        <input id="globalSearchInput" type="search" placeholder="Search lessons or vocab..."
+          class="w-full sm:w-56 rounded-xl border border-[#d7e3d8] bg-white px-3 py-1.5 text-xs text-[#2f4338] focus:outline-none focus:ring-2 focus:ring-[#5c7c66]" />
+
+        <div id="saveStatus" role="status" aria-live="polite" class="rounded-2xl bg-[#f4eee5] border border-[#e8ddd0] px-3 py-2 text-[11px] font-semibold text-[#718675] whitespace-nowrap">
+          ✓ Auto-save on
+        </div>
+        <div class="w-36 sm:w-44 rounded-2xl bg-[#edf1e9] border border-[#dce4d8] px-3 py-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-[#344a3f]">
+            <span>Overall</span>
+            <span id="overallPctLabel">0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white mt-1 overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-[#5c7c66] rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <button id="resetToggleBtn" type="button" class="rounded-2xl border border-[#d7e3d8] bg-white px-3 py-1.5 text-xs font-bold text-[#7c4640] hover:bg-[#fdf3f2]">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Reset Confirm Bar -->
+  <div id="resetBar" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3">
+    <div class="rounded-2xl bg-[#fdf4f3] border border-[#e5c2be] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#7c3b35]">
+      <span>Reset all saved scores, answers, and completion progress across Lessons 1–15?</span>
+      <div class="flex gap-2">
+        <button id="confirmResetBtn" type="button" class="rounded-xl bg-[#9b4f47] text-white px-3.5 py-1.5 text-xs font-bold">Yes, Reset</button>
+        <button id="cancelResetBtn" type="button" class="rounded-xl bg-white border border-[#d7e3d8] text-[#344a3f] px-3.5 py-1.5 text-xs font-bold">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Shell -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Sidebar -->
+    <aside id="lessonSidebar" class="hidden lg:block lg:col-span-3 sage-card rounded-3xl p-4 space-y-3 sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between px-1 pb-2 border-b border-[#d7e3d8]">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#344a3f]">Lessons 1–15</span>
+        <span id="completedCountBadge" class="text-[11px] font-bold text-[#5c7c66]">0/15 Done</span>
+      </div>
+      <div id="lessonList" class="space-y-1.5"></div>
+    </aside>
+
+    <!-- Workspace -->
+    <main class="lg:col-span-9 space-y-5 min-w-0">
+      <!-- Lesson Banner -->
+      <section class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="lessonBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#e6efe8] text-[#344a3f]">Lesson 1</span>
+              <span id="lessonDoneBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-[#d8ead9] text-[#265332]">Completed</span>
+              <span id="lessonScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#d7e3d8] text-[#5b7265]">Score: 0 pts</span>
+            </div>
+            <h2 id="lessonTitle" class="text-2xl font-extrabold text-[#344a3f]"></h2>
+            <p id="lessonMeta" class="text-sm text-[#5b7265]"></p>
+          </div>
+          <button id="toggleCompleteBtn" type="button" class="rounded-2xl bg-[#5c7c66] hover:bg-[#496552] text-white px-4 py-2.5 text-sm font-bold shrink-0">
+            ✓ Mark Completed
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="w-full h-2.5 rounded-full bg-[#e6efe8] overflow-hidden">
+            <div id="lessonProgressBar" class="h-full bg-[#5c7c66] rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="lessonProgressText" class="text-xs text-[#5b7265] font-medium"></div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav id="tabBar" class="flex items-center gap-2 overflow-x-auto custom-scroll pb-1">
+        <button type="button" data-tab="quiz" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">1. Quiz (50)</button>
+        <button type="button" data-tab="translate" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">2. Translation (70)</button>
+        <button type="button" data-tab="listening" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">3. Listening (30)</button>
+        <button type="button" data-tab="fill" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">4. Fill-in (30)</button>
+        <button type="button" data-tab="vocab" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">5. Vocab & Grammar</button>
+        <button type="button" data-tab="conv" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap">6. Conversations (50)</button>
+      </nav>
+
+      <!-- Dynamic Content -->
+      <section id="workspace" class="space-y-5"></section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "korean_elem1_sage_workbook_v2";
+
+      const DEFAULT_STATE = {
+        lessonId: 1,
+        tab: "vocab",
+        completed: [],
+        quiz: {},        // qid -> chosen option
+        transCheck: {},  // tkey -> boolean (self-checked)
+        transReveal: {}, // tkey -> boolean
+        transInput: {},  // tkey -> string
+        listen: {},      // lid -> chosen option
+        listenPlays: {}, // lid -> number
+        fill: {},        // fid -> string
+        fillChecked: {}  // fid -> boolean
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_STATE };
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return { ...DEFAULT_STATE };
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+            quiz: parsed.quiz && typeof parsed.quiz === "object" ? parsed.quiz : {},
+            transCheck: parsed.transCheck && typeof parsed.transCheck === "object" ? parsed.transCheck : {},
+            transReveal: parsed.transReveal && typeof parsed.transReveal === "object" ? parsed.transReveal : {},
+            transInput: parsed.transInput && typeof parsed.transInput === "object" ? parsed.transInput : {},
+            listen: parsed.listen && typeof parsed.listen === "object" ? parsed.listen : {},
+            listenPlays: parsed.listenPlays && typeof parsed.listenPlays === "object" ? parsed.listenPlays : {},
+            fill: parsed.fill && typeof parsed.fill === "object" ? parsed.fill : {},
+            fillChecked: parsed.fillChecked && typeof parsed.fillChecked === "object" ? parsed.fillChecked : {}
+          };
+        } catch (_e) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        const status = document.getElementById("saveStatus");
+        try {
+          if (status) status.textContent = "Saving…";
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (status) {
+            status.textContent = "✓ Saved just now";
+            status.classList.remove("text-[#9b4f47]");
+            status.classList.add("text-[#718675]");
+          }
+        } catch (_e) {
+          if (status) {
+            status.textContent = "⚠ Save unavailable";
+            status.classList.remove("text-[#718675]");
+            status.classList.add("text-[#9b4f47]");
+          }
+        }
+      }
+
+      // Keep the latest work safe when the tab is closed or the page is refreshed.
+      window.addEventListener("pagehide", () => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      });
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const box = document.getElementById("toast");
+        const label = document.getElementById("toastMsg");
+        if (!box || !label) return;
+        label.textContent = msg;
+        box.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add("hidden"), 2300);
+      }
+
+      function speakKo(text, rate = 0.9, lid = null) {
+        if (!text || typeof window.speechSynthesis === "undefined") {
+          toast("Speech playback is unavailable in this browser.");
+          return;
+        }
+        try {
+          const spokenText = String(text).trim();
+          // Detect Hangul; English answer text must never be sent to a Korean voice.
+          const isKorean = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/.test(spokenText);
+          const targetLang = isKorean ? "ko-KR" : "en-US";
+          const voices = window.speechSynthesis.getVoices() || [];
+          const matchingVoices = voices.filter((v) =>
+            v && typeof v.lang === "string" &&
+            (isKorean ? /^ko(-|$)/i.test(v.lang) : /^en(-|$)/i.test(v.lang)
+          ));
+          const preferred = isKorean
+            ? matchingVoices.find((v) => /google|natural|neural|sunhi|heami|yuna|injoon/i.test(v.name))
+            : matchingVoices.find((v) => /natural|neural|google|aria|jenny|guy|samantha/i.test(v.name));
+          const voice = preferred || matchingVoices.find((v) => !v.default) || matchingVoices[0];
+
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          utter.lang = targetLang;
+          utter.rate = rate;
+          utter.pitch = 1;
+          utter.volume = 1;
+          if (voice) utter.voice = voice;
+
+          window.speechSynthesis.speak(utter);
+          if (lid) {
+            state.listenPlays[lid] = (state.listenPlays[lid] || 0) + 1;
+            saveState();
+          }
+        } catch (_e) {
+          toast("Unable to play audio right now.");
+        }
+      }
+      // -----------------------------------------------------------------------
+      // Full 15-Lesson Dataset from Document
+      // -----------------------------------------------------------------------
+      const LESSONS = [
+        {
+          id: 1, ko: "소개", en: "Introduction",
+          vocab: [
+            ["한국", "South Korea", "Countries"], ["베트남", "Vietnam", "Countries"], ["말레이시아", "Malaysia", "Countries"],
+            ["일본", "Japan", "Countries"], ["미국", "United States", "Countries"], ["중국", "China", "Countries"],
+            ["태국", "Thailand", "Countries"], ["호주", "Australia", "Countries"], ["몽골", "Mongolia", "Countries"],
+            ["인도네시아", "Indonesia", "Countries"], ["필리핀", "Philippines", "Countries"], ["인도", "India", "Countries"],
+            ["영국", "United Kingdom", "Countries"], ["독일", "Germany", "Countries"], ["프랑스", "France", "Countries"],
+            ["러시아", "Russia", "Countries"], ["캐나다", "Canada", "Countries"], ["브라질", "Brazil", "Countries"],
+            ["멕시코", "Mexico", "Countries"], ["아르헨티나", "Argentina", "Countries"], ["이탈리아", "Italy", "Countries"],
+            ["스페인", "Spain", "Countries"], ["네덜란드", "Netherlands", "Countries"], ["스위스", "Switzerland", "Countries"],
+            ["스웨덴", "Sweden", "Countries"], ["노르웨이", "Norway", "Countries"], ["폴란드", "Poland", "Countries"],
+            ["튀르키예", "Türkiye", "Countries"], ["이집트", "Egypt", "Countries"], ["남아프리카 공화국", "South Africa", "Countries"],
+            ["사우디아라비아", "Saudi Arabia", "Countries"], ["아랍에미리트", "United Arab Emirates", "Countries"], ["싱가포르", "Singapore", "Countries"],
+            ["대만", "Taiwan", "Countries"], ["뉴질랜드", "New Zealand", "Countries"], ["핀란드", "Finland", "Countries"],
+            ["학생", "student", "Occupations"], ["회사원", "office worker", "Occupations"], ["은행원", "bank clerk", "Occupations"],
+            ["선생님", "teacher", "Occupations"], ["의사", "doctor", "Occupations"], ["공무원", "civil servant", "Occupations"],
+            ["관광 가이드", "tour guide", "Occupations"], ["주부", "homemaker", "Occupations"], ["약사", "pharmacist", "Occupations"],
+            ["운전기사", "driver", "Occupations"], ["간호사", "nurse", "Occupations"], ["변호사", "lawyer", "Occupations"],
+            ["판사", "judge", "Occupations"], ["경찰관", "police officer", "Occupations"], ["소방관", "firefighter", "Occupations"],
+            ["군인", "soldier", "Occupations"], ["요리사 / 셰프", "chef", "Occupations"], ["기자", "journalist", "Occupations"],
+            ["작가", "writer", "Occupations"], ["배우", "actor/actress", "Occupations"], ["가수", "singer", "Occupations"],
+            ["디자이너", "designer", "Occupations"], ["건축가", "architect", "Occupations"], ["개발자 / 프로그래머", "developer/programmer", "Occupations"],
+            ["엔지니어", "engineer", "Occupations"], ["과학자", "scientist", "Occupations"], ["연구원", "researcher", "Occupations"],
+            ["회계사", "accountant", "Occupations"], ["번역가", "translator", "Occupations"], ["통역사", "interpreter", "Occupations"],
+            ["사진작가", "photographer", "Occupations"], ["교수", "professor", "Occupations"], ["대학생", "university student", "Occupations"],
+            ["사업가", "entrepreneur", "Occupations"], ["프리랜서", "freelancer", "Occupations"], ["승무원", "flight attendant", "Occupations"],
+            ["농부", "farmer", "Occupations"],
+            ["안녕하세요?", "hello (polite)", "Greetings"], ["안녕하십니까?", "how do you do (formal)", "Greetings"],
+            ["안녕히 가세요.", "goodbye (to someone leaving)", "Greetings"], ["안녕히 계세요.", "goodbye (to someone staying)", "Greetings"],
+            ["처음 뵙겠습니다.", "how do you do / pleased to meet you", "Greetings"], ["반갑습니다.", "nice to meet you", "Greetings"],
+            ["사람", "person", "Nationality & Language"], ["외국인", "foreigner", "Nationality & Language"], ["한국어", "Korean", "Nationality & Language"],
+            ["영어", "English", "Nationality & Language"], ["베트남어", "Vietnamese", "Nationality & Language"], ["일본어", "Japanese", "Nationality & Language"],
+            ["중국어", "Chinese", "Nationality & Language"], ["모국어", "native language", "Nationality & Language"], ["유학생", "international student", "Nationality & Language"],
+            ["교포", "overseas Korean", "Nationality & Language"],
+            ["이름", "name", "Personal Info"], ["성", "surname/last name", "Personal Info"], ["나이", "age", "Personal Info"],
+            ["고향", "hometown", "Personal Info"], ["주소", "address", "Personal Info"], ["연락처", "contact information", "Personal Info"],
+            ["전공", "major", "Personal Info"], ["소속", "affiliation/organization", "Personal Info"], ["취미", "hobby", "Personal Info"], ["가족", "family", "Personal Info"],
+            ["씨", "Mr./Ms./addressee suffix", "Titles & Relationships"], ["님", "honorific title", "Titles & Relationships"], ["선배", "senior", "Titles & Relationships"],
+            ["후배", "junior", "Titles & Relationships"], ["동기", "classmate/cohort", "Titles & Relationships"], ["친구", "friend", "Titles & Relationships"],
+            ["동료", "colleague", "Titles & Relationships"], ["팀장", "team leader", "Titles & Relationships"], ["사장님", "CEO/boss", "Titles & Relationships"], ["고객님", "customer", "Titles & Relationships"]
+          ],
+          grammar: [
+            ["N + 입니다 / 입니까?", "Formal copula (to be)", "Honorific declarative form of 이다; 입니까? forms polite questions ('Is ...?').", "저는 학생입니다.", "I am a student."],
+            ["N + 은/는", "Topic marker particle", "Attaches 은 after a final consonant (받침) and 는 after a vowel; may be omitted when clear from context.", "제 이름은 남입니다.", "My name is Nam."]
+          ],
+          conv: [
+            ["basic","안녕하세요.","Hello."],["basic","안녕하십니까?","How do you do? (formal)"],["basic","반갑습니다.","Nice to meet you."],["basic","처음 뵙겠습니다.","Pleased to meet you."],["basic","저는 학생입니다.","I am a student."],
+            ["basic","제 이름은 민수입니다.","My name is Minsu."],["basic","저는 베트남 사람입니다.","I am Vietnamese."],["basic","한국 사람입니까?","Are you Korean?"],["basic","네, 한국 사람입니다.","Yes, I am Korean."],["basic","아니요, 미국 사람입니다.","No, I am American."],
+            ["basic","안녕히 가세요.","Goodbye. (to someone leaving)"],["basic","안녕히 계세요.","Goodbye. (to someone staying)"],["basic","선생님은 일본 사람입니다.","The teacher is Japanese."],["basic","아버지는 회사원입니다.","My father is an office worker."],["basic","어머니는 주부입니다.","My mother is a homemaker."],
+            ["elementary","성함이 어떻게 되세요?","What is your name? (polite)"],["elementary","어느 나라 사람입니까?","What country are you from?"],["elementary","직업이 무엇입니까?","What is your occupation?"],["elementary","저는 은행원입니다.","I am a bank clerk."],["elementary","제 친구는 의사입니다.","My friend is a doctor."],
+            ["elementary","고향이 어디입니까?","Where is your hometown?"],["elementary","저는 하노이 사람입니다.","I am from Hanoi."],["elementary","지금 한국어 공부합니다.","I am studying Korean now."],["elementary","저는 관광 가이드가 아닙니다.","I am not a tour guide."],["elementary","이분은 저희 팀장님입니다.","This person is our team leader."],
+            ["elementary","몇 살입니까?","How old are you?"],["elementary","전공이 뭐예요?","What is your major?"],["elementary","저는 컴퓨터공학을 전공합니다.","I major in computer science."],["elementary","한국어를 조금 해요.","I speak a little Korean."],["elementary","잘 부탁드립니다.","Please take good care of me."],
+            ["intermediate","만나서 정말 반가웠어요.","It was really nice meeting you."],["intermediate","저는 프리랜서 디자이너로 일하고 있어요.","I work as a freelance designer."],["intermediate","베트남에서 온 유학생입니다.","I am an international student from Vietnam."],["intermediate","두 나라의 문화가 비슷하면서도 달라요.","The cultures of the two countries are similar yet different."],["intermediate","원래 고향은 지방인데 지금은 서울에 살아요.","My hometown is originally in the provinces, but I live in Seoul now."],
+            ["intermediate","이 회사에 입사한 지 3년 됐어요.","It has been three years since I joined this company."],["intermediate","한국어 능력시험을 준비하고 있습니다.","I am preparing for the TOPIK exam."],["intermediate","혹시 실례지만 연세가 어떻게 되세요?","Excuse me, may I ask your age?"],["intermediate","저는 통역사로 일한 경험이 있어요.","I have experience working as an interpreter."],["intermediate","영어도 하시고 한국어도 하시니까 정말 대단하시네요.","It is really impressive that you speak both English and Korean."],
+            ["intermediate","제 소개를 간단히 올리겠습니다.","I will give a brief introduction of myself."],["intermediate","앞으로 자주 뵙게 되면 좋겠습니다.","I hope we get to see each other often going forward."],
+            ["advanced","바쁘신 와중에 시간 내주셔서 진심으로 감사드립니다.","I sincerely thank you for making time despite your busy schedule."],["advanced","오늘 발표를 맡게 된 개발자 지훈이라고 합니다.","I am Jihoon, the developer in charge of today's presentation."],["advanced","다문화 가정에서 자라서 여러 언어를 접할 기회가 많았습니다.","Growing up in a multicultural family, I had many opportunities to encounter multiple languages."],["advanced","이전 직장에서는 주로 해외 영업과 프로젝트 관리를 담당했습니다.","At my previous workplace, I was mainly responsible for overseas sales and project management."],["advanced","국적은 다르지만 같은 목표를 향해 협력할 수 있어 뜻깊습니다.","Although our nationalities differ, it is meaningful to be able to collaborate toward the same goal."],
+            ["advanced","첫인상과 달리 실제로 겪어 보니 아주 성실하신 분이시네요.","Unlike my first impression, getting to know you in person, you are a very diligent person."],["advanced","귀사의 비전에 깊이 공감하여 이렇게 지원하게 되었습니다.","Deeply resonating with your company's vision, I came to apply like this."],["advanced","긴 말씀 들어주셔서 고맙고, 기회가 된다면 다시 인사드리겠습니다.","Thank you for listening to my long remarks, and if the opportunity arises, I will greet you again."]
+          ]
+        },
+        {
+          id: 2, ko: "학교", en: "School",
+          vocab: [
+            ["학교","school","Places"],["도서관","library","Places"],["식당","restaurant / cafeteria","Places"],["호텔","hotel","Places"],["극장","theater","Places"],["우체국","post office","Places"],["병원","hospital","Places"],["은행","bank","Places"],["백화점","department store","Places"],["약국","pharmacy","Places"],["가게","shop / store","Places"],["사무실","office","Places"],["카페","café","Places"],["편의점","convenience store","Places"],["마트 / 슈퍼마켓","supermarket","Places"],["빵집 / 베이커리","bakery","Places"],["시장","market","Places"],["공원","park","Places"],["박물관","museum","Places"],["미술관","art gallery","Places"],["영화관","movie theater","Places"],["헬스장","gym","Places"],["미용실","hair salon","Places"],["세탁소","dry cleaner","Places"],["경찰서","police station","Places"],["소방서","fire station","Places"],["지하철역","subway station","Places"],["버스 정류장","bus stop","Places"],["공항","airport","Places"],["시청","city hall","Places"],["대사관","embassy","Places"],
+            ["강의실","lecture room","School Facilities"],["교실","classroom","School Facilities"],["화장실","restroom","School Facilities"],["휴게실","lounge / break room","School Facilities"],["랩실(어학실)","language lab","School Facilities"],["동아리방","club room","School Facilities"],["체육관","gymnasium","School Facilities"],["운동장","playground / athletic field","School Facilities"],["강당","auditorium","School Facilities"],["학생 식당","student cafeteria","School Facilities"],["세미나실","seminar room","School Facilities"],["서점","bookstore","School Facilities"],["기숙사","dormitory","School Facilities"],["열람실","reading room","School Facilities"],["자료실","reference room","School Facilities"],["컴퓨터실","computer lab","School Facilities"],["음악실","music room","School Facilities"],["미술실","art room","School Facilities"],["과학실","science lab","School Facilities"],["보건실","nurse's office","School Facilities"],["행정실","administration office","School Facilities"],["교무실","teachers' office","School Facilities"],["교수 연구실","professor's office","School Facilities"],["학생회관","student union building","School Facilities"],["엘리베이터","elevator","School Facilities"],["계단","stairs","School Facilities"],["복도","hallway","School Facilities"],["옥상","rooftop","School Facilities"],
+            ["책상","desk","Classroom Objects"],["의자","chair","Classroom Objects"],["칠판","blackboard","Classroom Objects"],["문","door","Classroom Objects"],["창문","window","Classroom Objects"],["시계","clock","Classroom Objects"],["가방","bag / backpack","Classroom Objects"],["컴퓨터","computer","Classroom Objects"],["책","book","Classroom Objects"],["공책","notebook","Classroom Objects"],["사전","dictionary","Classroom Objects"],["지우개","eraser","Classroom Objects"],["지도","map","Classroom Objects"],["펜","pen","Classroom Objects"],["필통","pencil case","Classroom Objects"],["화이트보드","whiteboard","Classroom Objects"],["빔프로젝터","projector","Classroom Objects"],["스크린","screen","Classroom Objects"],["마이크","microphone","Classroom Objects"],["노트북","laptop","Classroom Objects"],["태블릿","tablet","Classroom Objects"],["충전기","charger","Classroom Objects"],["물병","water bottle","Classroom Objects"],
+            ["수업","class / lesson","School Activities"],["강의","lecture","School Activities"],["시험","exam / test","School Activities"],["숙제 / 과제","homework / assignment","School Activities"],["발표","presentation","School Activities"],["토론","discussion","School Activities"],["복습","review","School Activities"],["예습","preview","School Activities"],["방학","school vacation","School Activities"],["학기","semester","School Activities"],["졸업","graduation","School Activities"],["입학","admission / enrollment","School Activities"],
+            ["위","on / above","Positions & Directions"],["아래 / 밑","under / below","Positions & Directions"],["앞","in front of","Positions & Directions"],["뒤","behind","Positions & Directions"],["옆","beside / next to","Positions & Directions"],["안","inside","Positions & Directions"],["밖","outside","Positions & Directions"],["사이","between","Positions & Directions"],["왼쪽","left","Positions & Directions"],["오른쪽","right","Positions & Directions"],["맞은편","across from","Positions & Directions"],["근처","nearby","Positions & Directions"],
+            ["교장","principal","Occupations"],["교감","vice principal","Occupations"],["담임 선생님","homeroom teacher","Occupations"],["강사","instructor","Occupations"],["조교","teaching assistant","Occupations"],["사서","librarian","Occupations"],["바리스타","barista","Occupations"],["제빵사","baker","Occupations"],
+            ["오스트리아","Austria","Countries"],["벨기에","Belgium","Countries"],["덴마크","Denmark","Countries"],["아일랜드","Ireland","Countries"],["포르투갈","Portugal","Countries"],["그리스","Greece","Countries"],["체코","Czech Republic","Countries"],["헝가리","Hungary","Countries"]
+          ],
+          grammar: [
+            ["여기 · 거기 · 저기", "Place demonstratives", "여기 (here, near speaker), 거기 (there, near listener), 저기 (over there, far from both).", "여기는 도서관입니다.", "This is the library."],
+            ["이것 · 그것 · 저것", "Thing demonstratives", "Demonstrative pronouns for objects: this, that, that over there.", "이것은 책입니다.", "This is a book."],
+            ["N + 이/가", "Subject marker particle", "이 after final consonant (받침); 가 after vowel. Commonly paired with 있다/없다.", "책이 있습니다.", "There is a book."],
+            ["N + 에 있습니다 / 없습니다", "Location & existence", "States whether something is at/in a location.", "교실에 컴퓨터가 있습니까?", "Is there a computer in the classroom?"],
+            ["N + 이/가 아닙니다", "Negative copula", "Negates 입니다 ('to not be ...').", "사전이 아닙니다.", "It is not a dictionary."]
+          ],
+          conv: [
+            ["basic","여기는 학교입니다.","This is a school."],["basic","여기는 도서관입니까?","Is this the library?"],["basic","네, 도서관입니다.","Yes, it is the library."],["basic","아니요, 여기는 도서관이 아닙니다. 강의실입니다.","No, this is not the library. It is a lecture room."],["basic","저기는 학생 식당입니다.","Over there is the student cafeteria."],
+            ["basic","이것은 책입니다.","This is a book."],["basic","그것은 공책입니까?","Is that a notebook?"],["basic","아니요, 공책이 아닙니다. 사전입니다.","No, it is not a notebook. It is a dictionary."],["basic","저것은 칠판입니다.","That over there is a blackboard."],["basic","교실에 책상이 있습니다.","There is a desk in the classroom."],
+            ["basic","교실에 의자가 있습니다.","There is a chair in the classroom."],["basic","가방에 펜이 있습니다.","There is a pen in the bag."],["basic","방에 컴퓨터가 없습니까?","Is there no computer in the room?"],["basic","네, 없습니다.","No, there isn't."],["basic","화장실이 어디에 있습니까?","Where is the restroom?"],
+            ["elementary","서점은 1층에 있습니다.","The bookstore is on the 1st floor."],["elementary","은행은 학교 근처에 있습니까?","Is the bank near the school?"],["elementary","네, 우체국 옆에 있습니다.","Yes, it is next to the post office."],["elementary","약국은 병원 맞은편에 있습니다.","The pharmacy is across from the hospital."],["elementary","교실 안에 에어컨이 있습니까?","Is there an air conditioner inside the classroom?"],
+            ["elementary","책상 위에 지우개와 필통이 있습니다.","There is an eraser and a pencil case on the desk."],["elementary","의자 밑에 가방이 있어요.","There is a bag under the chair."],["elementary","동아리방은 학생회관 3층에 있어요.","The club room is on the 3rd floor of the student union building."],["elementary","오늘 수업이 어디에서 있어요?","Where is class today?"],["elementary","랩실에서 한국어 수업이 있습니다.","There is a Korean class in the language lab."],
+            ["elementary","체육관 옆에 큰 운동장이 있어요.","There is a large sports field next to the gym."],["elementary","제 필통에 연필이 없습니다.","There are no pencils in my pencil case."],["elementary","잠시만요, 시계 좀 봐도 돼요?","Excuse me, may I check the clock?"],["elementary","기숙사 방에 책상이 두 개 있습니다.","There are two desks in the dormitory room."],["elementary","실례지만 행정실이 어디인지 아세요?","Excuse me, do you know where the administration office is?"],
+            ["intermediate","시험 기간에는 도서관 열람실에 자리가 거의 없어요.","During exam period, there are hardly any seats in the library reading room."],["intermediate","학생 식당은 점심시간마다 줄이 너무 길어요.","The line at the student cafeteria is always so long at lunchtime."],["intermediate","이번 학기에는 세미나실 예약이 정말 어렵네요.","It is really hard to reserve a seminar room this semester."],["intermediate","강의실 빔프로젝터가 고장 난 것 같아요.","I think the projector in the lecture room is broken."],["intermediate","교무실에 가서 선생님께 과제를 제출해야 해요.","I need to go to the teachers' office and submit my assignment to the teacher."],
+            ["intermediate","학교 앞에 새로 생긴 카페 분위기가 꽤 좋아요.","The atmosphere of the newly opened café in front of the school is pretty nice."],["intermediate","필요한 전공 책은 학교 서점에 다 있는지 모르겠어요.","I am not sure if the school bookstore has all the major textbooks I need."],["intermediate","휴게실에서 친구를 기다리고 있으니까 오면 연락해요.","I am waiting for a friend in the lounge, so contact me when you arrive."],["intermediate","지하철역에서 학교까지 걸어서 10분 정도 걸립니다.","It takes about 10 minutes on foot from the subway station to the school."],["intermediate","노트북 충전기를 두고 와서 기숙사에 다녀와야겠어요.","I left my laptop charger behind, so I have to go back to the dorm to get it."],
+            ["intermediate","강당에서 오후 2시에 입학식이 열릴 예정입니다.","The entrance ceremony is scheduled to be held in the auditorium at 2:00 PM."],["intermediate","자료실에 있는 책들은 밖으로 대출이 불가능합니다.","The books in the reference room cannot be checked out."],
+            ["advanced","캠퍼스 내 편의 시설이 잘 갖춰져 있어 학업에 전념하기 좋은 환경입니다.","The campus is well-equipped with convenient facilities, making it a great environment to focus on studies."],["advanced","어학실 장비가 노후화되어 원활한 수업 진행을 위해 교체가 시급합니다.","The equipment in the language lab is outdated, so replacement is urgently needed for smooth class operation."],["advanced","방학 기간 중에는 중앙 도서관 운영 시간이 단축되니 미리 확인하시기 바랍니다.","During school vacation, the central library's operating hours are shortened, so please check in advance."],["advanced","본 건물은 엘리베이터 점검으로 인해 오늘 오후까지 이용이 제한됩니다.","Access to this building is restricted until this afternoon due to elevator maintenance."],["advanced","교수님 연구실에 들르기 전에 이메일로 면담 가능 시간을 여쭤보는 것이 예의입니다.","It is polite to ask the professor about available meeting times via email before dropping by their office."],["advanced","학생들이 자유롭게 토론할 수 있는 열린 학습 공간이 더 확충될 필요가 있습니다.","There is a need to expand open learning spaces where students can freely hold discussions."],["advanced","강의 평가 결과를 반영하여 다음 학기부터는 세미나 중심의 수업이 늘어날 것입니다.","Reflecting the course evaluation results, seminar-based classes will increase starting next semester."],["advanced","교내 곳곳에 안내 지도가 설치되어 있지만 처음 방문하는 분들에게는 여전히 찾기 어려울 수 있습니다.","Although guide maps are installed throughout the campus, it can still be difficult for first-time visitors to find their way around."]
+          ]
+        },
+        {
+          id: 3, ko: "일상생활", en: "Daily Life",
+          vocab: [
+            ["가다","to go","Verbs"],["오다","to come","Verbs"],["자다","to sleep","Verbs"],["먹다","to eat","Verbs"],["마시다","to drink","Verbs"],["이야기하다","to talk / chat","Verbs"],["읽다","to read","Verbs"],["듣다","to listen / hear","Verbs"],["보다","to see / watch","Verbs"],["일하다","to work","Verbs"],["공부하다","to study","Verbs"],["운동하다","to exercise","Verbs"],["쉬다","to rest","Verbs"],["만나다","to meet","Verbs"],["사다","to buy","Verbs"],["좋아하다","to like","Verbs"],["일어나다","to wake up","Verbs"],["씻다","to wash","Verbs"],["요리하다","to cook","Verbs"],["청소하다","to clean","Verbs"],["빨래하다","to do laundry","Verbs"],["설거지하다","to wash dishes","Verbs"],["쓰다","to write / use","Verbs"],["배우다","to learn","Verbs"],["가르치다","to teach","Verbs"],["전화하다","to make a phone call","Verbs"],["기다리다","to wait","Verbs"],["타다","to ride / take","Verbs"],["걷다","to walk","Verbs"],["달리다","to run","Verbs"],
+            ["크다","big / large","Adjectives"],["작다","small","Adjectives"],["많다","many / a lot","Adjectives"],["적다","few / little","Adjectives"],["좋다","good","Adjectives"],["나쁘다","bad","Adjectives"],["재미있다","fun / interesting","Adjectives"],["재미없다","boring","Adjectives"],["맛있다","delicious","Adjectives"],["맛없다","not tasty","Adjectives"],["바쁘다","busy","Adjectives"],["한가하다","free / not busy","Adjectives"],["어렵다","difficult","Adjectives"],["쉽다","easy","Adjectives"],["비싸다","expensive","Adjectives"],["싸다","cheap","Adjectives"],["피곤하다","tired","Adjectives"],["예쁘다","pretty","Adjectives"],["멋있다","cool / stylish","Adjectives"],
+            ["차","tea","Everyday Life"],["커피","coffee","Everyday Life"],["빵","bread","Everyday Life"],["우유","milk","Everyday Life"],["영화","movie","Everyday Life"],["음악","music","Everyday Life"],["신문","newspaper","Everyday Life"],["밥","cooked rice / meal","Everyday Life"],["물","water","Everyday Life"],["과일","fruit","Everyday Life"],["드라마","TV drama","Everyday Life"],["스마트폰","smartphone","Everyday Life"],["우산","umbrella","Everyday Life"],["지갑","wallet","Everyday Life"],
+            ["무엇","what","Question & Time"],["어디","where","Question & Time"],["누구","who","Question & Time"],["언제","when","Question & Time"],["왜","why","Question & Time"],["어떻게","how","Question & Time"],["오늘","today","Question & Time"],["어제","yesterday","Question & Time"],["내일","tomorrow","Question & Time"],["주말","weekend","Question & Time"],["매일","every day","Question & Time"]
+          ],
+          grammar: [
+            ["-ㅂ/습니다", "Formal declarative ending", "Polite formal statement ending attached to verb/adjective stems (vowel → -ㅂ니다, consonant → -습니다).", "학생이 공부합니다.", "The student studies."],
+            ["-ㅂ/습니까?", "Formal interrogative ending", "Polite formal question ending for verbs and adjectives.", "커피를 마십니까?", "Do you drink coffee?"],
+            ["N + 을/를", "Object marker particle", "을 after final consonant (받침); 를 after vowel.", "빵을 먹습니다.", "Ji Won eats bread."],
+            ["N + 에서", "Action location particle", "Marks where an action takes place.", "은행에서 일합니다.", "Su Bin works at a bank."]
+          ],
+          conv: [
+            ["basic","저는 밥을 먹습니다.","I eat a meal."],["basic","커피를 마십니까?","Do you drink coffee?"],["basic","네, 커피를 마십니다.","Yes, I drink coffee."],["basic","아니요, 차를 마십니다.","No, I drink tea."],["basic","친구가 우유를 삽니다.","My friend buys milk."],
+            ["basic","무엇을 먹습니까?","What do you eat?"],["basic","어디에서 공부합니까?","Where do you study?"],["basic","도서관에서 책을 읽습니다.","I read a book at the library."],["basic","집에서 쉽니다.","I rest at home."],["basic","누가 영화를 봅니까?","Who watches the movie?"],
+            ["basic","민수 씨가 영화를 봅니다.","Minsu watches the movie."],["basic","언제 운동합니까?","When do you exercise?"],["basic","아침에 공원에서 운동합니다.","I exercise in the park in the morning."],["basic","음악을 듣습니다.","I listen to music."],["basic","영화가 재미있습니다.","The movie is interesting."],
+            ["elementary","오늘 저녁에 친구를 만납니다.","I am meeting a friend this evening."],["elementary","카페에서 커피를 마시면서 이야기합니다.","We chat while drinking coffee at a café."],["elementary","저는 매일 아침 신문을 읽습니다.","I read the newspaper every morning."],["elementary","지금 어디에 가요?","Where are you going now?"],["elementary","마트에 과일을 사러 갑니다.","I am going to the supermarket to buy fruit."],
+            ["elementary","이 빵이 정말 맛있습니다.","This bread is really delicious."],["elementary","오늘 회사에 일이 많습니다.","There is a lot of work at the company today."],["elementary","요즘 한국어 공부가 조금 어렵습니다.","Studying Korean is a bit difficult these days."],["elementary","주말에 보통 집에서 요리하고 청소해요.","On weekends, I usually cook and clean at home."],["elementary","밤에 샤워하고 일찍 잡니다.","I take a shower at night and sleep early."],
+            ["elementary","수빈 씨는 은행에서 일하고, 저는 사무실에서 일합니다.","Su Bin works at a bank, and I work in an office."],["elementary","이 드라마는 재미없어요.","This drama is boring."],["elementary","어제 백화점에서 운동화를 샀어요.","Yesterday I bought sneakers at the department store."],["elementary","친구가 왜 안 옵니까?","Why isn't my friend coming?"],["elementary","버스 정류장에서 친구를 기다리고 있습니다.","I am waiting for my friend at the bus stop."],
+            ["intermediate","아침마다 알람을 못 들어서 지각할 뻔했어요.","I almost got late every morning because I couldn't hear my alarm."],["intermediate","퇴근한 후에 헬스장에 가서 한 시간씩 운동하려고 노력해요.","After finishing work, I try to go to the gym and work out for an hour each time."],["intermediate","집에서 설거지랑 빨래를 다 끝내니까 속이 다 시원하네요.","I feel so relieved after finishing all the dishes and laundry at home."],["intermediate","평일에는 너무 바빠서 주말에 밀린 잠을 자요.","I am so busy on weekdays that I catch up on sleep on weekends."],["intermediate","유튜브로 한국 뉴스를 들으면서 듣기 연습을 해요.","I practice listening by listening to Korean news on YouTube."],
+            ["intermediate","요즘 커피 대신 건강한 허브 차를 마시려고 하고 있어요.","These days I am trying to drink healthy herbal tea instead of coffee."],["intermediate","집 근처 공원에서 산책하면 하루의 피로가 싹 풀려요.","Taking a walk in the park near my house completely melts away the day's fatigue."],["intermediate","친구와 약속 시간을 정할 때 보통 저녁 7시쯤으로 잡아요.","When setting a time to meet friends, I usually schedule it around 7:00 PM."],["intermediate","인터넷으로 주문한 책이 오늘 드디어 도착했어요.","The book I ordered online finally arrived today."],["intermediate","비가 올 것 같아서 출근할 때 우산을 꼭 챙겼습니다.","It looked like it was going to rain, so I made sure to bring an umbrella on my way to work."],
+            ["intermediate","시간이 날 때마다 스마트폰으로 전자책을 조금씩 읽습니다.","Whenever I have time, I read a little bit of an e-book on my smartphone."],["intermediate","이 가게는 가격은 좀 비싼 편이지만 음식이 깔끔하고 맛있어요.","Although this shop is a bit on the pricey side, the food is clean and delicious."],
+            ["advanced","바쁜 일상 속에서도 잠시 멈춰 서서 휴식을 취하는 것이 무엇보다 중요합니다.","Even amidst a busy daily routine, pausing for a moment to take a rest is more important than anything."],["advanced","규칙적인 식사와 충분한 수면은 건강한 삶을 유지하는 가장 기본적인 요소입니다.","Regular meals and sufficient sleep are the most fundamental elements for maintaining a healthy life."],["advanced","업무 효율을 높이기 위해 매일 아침 그날의 일정을 우선순위대로 정리합니다.","To boost work efficiency, I organize my schedule in order of priority every morning."],["advanced","스마트폰 사용 시간을 줄이니까 집중력이 향상되고 마음도 한결 편안해졌습니다.","Reducing my smartphone usage time improved my concentration and made my mind much more at ease."],["advanced","주말마다 반복되는 단조로운 일상에서 벗어나 가끔은 새로운 곳으로 떠나고 싶습니다.","I sometimes want to break away from the monotonous routine repeating every weekend and head somewhere new."],["advanced","자기 계발을 위해 퇴근 후 온라인 강의를 수강하며 꾸준히 새로운 기술을 익히고 있습니다.","For self-development, I take online lectures after work and steadily acquire new skills."],["advanced","주변 사람들과의 사소한 대화가 하루를 긍정적으로 마무리하는 데 큰 힘이 됩니다.","Casual conversations with people around me give me great strength to wrap up the day positively."],["advanced","일과 삶의 균형을 잘 맞추어야 장기적으로 지치지 않고 꾸준히 성장할 수 있다고 생각합니다.","I believe that balancing work and life well is essential to keep growing steadily without burning out in the long run."]
+          ]
+        }
+      ];
+
+      // Complete Lessons 4–15 using the exact document vocabulary, grammar, and 50 conversations
+      const LESSONS_4_TO_15 = [
+        {
+          id: 4, ko: "날짜와 요일", en: "Dates and Days of the Week",
+          vocab: [
+            ["월요일","Monday","Days"],["화요일","Tuesday","Days"],["수요일","Wednesday","Days"],["목요일","Thursday","Days"],["금요일","Friday","Days"],["토요일","Saturday","Days"],["일요일","Sunday","Days"],
+            ["년","year","Units"],["월","month","Units"],["일","day/date","Units"],["시","hour","Units"],["분","minute","Units"],["초","second","Units"],["주","week","Units"],["오전","AM","Units"],["오후","PM","Units"],
+            ["유월","June (spoken)","Months"],["시월","October (spoken)","Months"],["그저께","day before yesterday","Time"],["어제","yesterday","Time"],["오늘","today","Time"],["내일","tomorrow","Time"],["모레","day after tomorrow","Time"],["작년","last year","Time"],["올해","this year","Time"],["내년","next year","Time"],["지난주","last week","Time"],["이번 주","this week","Time"],["다음 주","next week","Time"],["공휴일","public holiday","Time"],
+            ["달력","calendar","Schedule"],["일정","schedule","Schedule"],["예약","reservation","Schedule"],["생일","birthday","Schedule"],["기념일","anniversary","Schedule"],["마감일","deadline","Schedule"]
+          ],
+          grammar: [
+            ["Sino-Korean Numbers", "Dates, floors & phone numbers", "Used for 년, 월, 일, 층, 호, and phone numbers (hyphens read as 에).", "오늘은 2월 15일입니다.", "Today is February 15th."],
+            ["N + 와/과", "Noun conjunction (and)", "와 after vowels; 과 after final consonants.", "책상과 의자", "desk and chair"],
+            ["N (time) + 에", "Specific time particle", "Marks specific days/times; omitted with 오늘, 어제, 내일.", "토요일에 영화를 봅니다.", "I watch a movie on Saturday."]
+          ],
+          conv: [
+            ["basic","오늘이 며칠입니까?","What is today's date?"],["basic","오늘은 12월 20일입니다.","Today is December 20th."],["basic","오늘 무슨 요일입니까?","What day of the week is today?"],["basic","오늘은 일요일입니다.","Today is Sunday."],["basic","내일은 월요일입니다.","Tomorrow is Monday."],
+            ["basic","어제는 토요일이었습니다.","Yesterday was Saturday."],["basic","제 생일은 10월 23일입니다.","My birthday is October 23rd."],["basic","6월과 10월은 유월, 시월로 읽습니다.","June and October are read as Yuwol and Siwol."],["basic","주말에 집에서 쉽니다.","I rest at home on the weekend."],["basic","월요일에 학교에 갑니다.","I go to school on Monday."],
+            ["basic","금요일에 친구를 만납니다.","I meet a friend on Friday."],["basic","언제 한국에 갑니까?","When are you going to Korea?"],["basic","다음 달에 갑니다.","I am going next month."],["basic","전화번호가 몇 번입니까?","What is your phone number?"],["basic","공일공에 일이삼사에 오육칠팔입니다.","It is 010-1234-5678."],
+            ["elementary","이번 주 수요일에 시간이 있습니까?","Do you have time this Wednesday?"],["elementary","죄송합니다, 수요일에는 약속이 있습니다.","I'm sorry, I have plans on Wednesday."],["elementary","그러면 목요일은 어떻습니까?","Then how about Thursday?"],["elementary","목요일은 좋습니다. 목요일에 만납시다.","Thursday is good. Let's meet on Thursday."],["elementary","지난주 화요일에 시험을 봤습니다.","I took an exam last Tuesday."],
+            ["elementary","내일 모레가 제 친구 생일이에요.","The day after tomorrow is my friend's birthday."],["elementary","올해는 정말 시간이 빨리 가는 것 같아요.","Time seems to be flying by really fast this year."],["elementary","작년에 베트남 여행을 갔습니다.","I traveled to Vietnam last year."],["elementary","내년 3월에 대학교에 입학합니다.","I am entering university in March next year."],["elementary","평일에는 보통 오후 6시에 퇴근합니다.","On weekdays, I usually finish work at 6:00 PM."],
+            ["elementary","주말과 공휴일에는 은행이 문을 닫습니다.","The bank is closed on weekends and public holidays."],["elementary","제 사무실은 5층 502호에 있습니다.","My office is in Room 502 on the 5th floor."],["elementary","그저께 산 책과 공책이 가방에 있습니다.","The book and notebook I bought the day before yesterday are in my bag."],["elementary","다음 주 월요일부터 방학이 시작됩니다.","School vacation starts next Monday."],["elementary","이번 달 마감일은 31일까지입니다.","This month's deadline is until the 31st."],
+            ["intermediate","달력을 보니까 이번 달에 연휴가 3일이나 있네요.","Looking at the calendar, there is a three-day holiday weekend this month."],["intermediate","일정이 조금 변경되어서 회의 날짜를 다음 주로 미뤘어요.","The schedule changed slightly, so we postponed the meeting date to next week."],["intermediate","어제 예약한 식당을 오늘 오전으로 다시 변경하고 싶습니다.","I would like to change the restaurant reservation I made yesterday to this morning."],["intermediate","매주 화요일과 목요일마다 헬스장에 가서 운동하고 있어요.","I go to the gym and work out every Tuesday and Thursday."],["intermediate","재작년에는 봄에 여행을 갔지만, 올해는 가을에 가고 싶어요.","I traveled in the spring the year before last, but this year I want to go in the fall."],["intermediate","제출 기한을 꼭 지켜 주셔야 불이익이 없습니다.","You must strictly meet the submission deadline to avoid any disadvantages."],["intermediate","이번 주말에 혹시 별일 없으면 같이 영화 볼래요?","If you don't have anything special going on this weekend, would you like to watch a movie together?"],["intermediate","월말이라서 업무가 밀려 야근을 자주 하게 되네요.","Since it's the end of the month, work is piling up and I end up working overtime often."],["intermediate","지난주부터 날씨가 부쩍 추워져서 겨울이 온 것 같아요.","Since last week, the weather has suddenly turned cold, so it feels like winter is here."],["intermediate","연초에 세웠던 계획들을 지금까지 잘 지키고 계신가요?","Have you been keeping up well with the plans you made at the beginning of the year?"],["intermediate","공휴일 당일에는 대중교통 배차 간격이 평일보다 길 수 있습니다.","On the actual day of a public holiday, public transit intervals may be longer than on weekdays."],["intermediate","다음 달 초에 출장이 잡혀 있어서 미리 비행기 표를 예매했습니다.","I have a business trip scheduled for early next month, so I booked my flight tickets in advance."],
+            ["advanced","급작스러운 일정 조정으로 인해 불편을 드린 점 깊이 사과드립니다.","I deeply apologize for any inconvenience caused by the sudden schedule adjustment."],["advanced","예정된 마감 기한을 준수하기 위해 모든 팀원이 주말까지 반납하며 협력하고 있습니다.","All team members are collaborating to meet the scheduled deadline."],["advanced","내후년까지 장기적인 로드맵을 수립하여 단계별로 목표를 달성할 계획입니다.","We plan to establish a long-term roadmap through the year after next."],["advanced","분기별 실적 보고서는 매 분기 마지막 영업일 오후 5시까지 제출해 주시기 바랍니다.","Please submit the quarterly performance report by 5:00 PM on the last business day."],["advanced","계약 연장 여부는 만료일 최소 한 달 전에 서면으로 통보해 주셔야 합니다.","Please notify us in writing at least one month prior to expiration."],["advanced","시간이 흐르면서 그날의 기억은 희미해졌지만, 그때 느꼈던 감정만큼은 여전히 생생합니다.","As time has passed, the memory has faded, yet the emotions remain vivid."],["advanced","연휴 기간 중 주문 폭주로 인해 순차적으로 배송이 지연될 수 있는 점 양해 부탁드립니다.","Shipping may be sequentially delayed during the holiday period."],["advanced","바쁜 한 해를 마무리하며 지난 시간을 되돌아보고 다가올 새해를 차분히 준비하려 합니다.","As I wrap up a busy year, I reflect on the past and prepare for the new year."]
+          ]
+        },
+        {
+          id: 5, ko: "하루 일과", en: "Daily Routine",
+          vocab: [
+            ["오전","AM / morning","Time"],["오후","PM / afternoon","Time"],["낮","daytime","Time"],["밤","night","Time"],["새벽","dawn","Time"],["정오","noon","Time"],["자정","midnight","Time"],
+            ["시","hour","Units"],["분","minute","Units"],["초","second","Units"],["반","half (30 min)","Units"],["정각","sharp / on the dot","Units"],["동안","during / for","Units"],["쯤","around","Units"],
+            ["일어나다","wake up","Routine Verbs"],["이를 닦다","brush teeth","Routine Verbs"],["세수하다","wash face","Routine Verbs"],["다니다","attend / commute","Routine Verbs"],["출근하다","go to work","Routine Verbs"],["퇴근하다","get off work","Routine Verbs"],["시작하다","start","Routine Verbs"],["끝나다","finish","Routine Verbs"],["샤워하다","shower","Routine Verbs"],["목욕하다","take a bath","Routine Verbs"],["산책하다","take a walk","Routine Verbs"],["낮잠을 자다","take a nap","Routine Verbs"],
+            ["버스","bus","Commuting"],["지하철","subway","Commuting"],["택시","taxi","Commuting"],["러시아워","rush hour","Commuting"],["지각하다","be late","Commuting"],["도착하다","arrive","Commuting"]
+          ],
+          grammar: [
+            ["Native Korean Numbers", "Counting & hours", "Used for hours (시) and counters; 하나/둘/셋/넷/스물 shorten to 한/두/세/네/스무.", "오후 세 시 반이에요.", "It is 3:30 PM."],
+            ["-아/어요", "Polite informal ending", "Everyday declarative/question ending (ㅏ/ㅗ → -아요, else → -어요, 하다 → 해요).", "지금 학교에 가요.", "I am going to school now."],
+            ["N + 에 가다", "Destination marker", "Used with 가다, 오다, and 다니다.", "한국대학교에 다녀요.", "I attend Korea University."],
+            ["안", "Short negation", "Placed before verbs/adjectives (or before 하다).", "아침을 안 먹어요.", "I don't eat breakfast."]
+          ],
+          conv: [
+            ["basic","지금 몇 시예요?","What time is it now?"],["basic","오전 여덟 시예요.","It is 8:00 AM."],["basic","오후 두 시 반이에요.","It is 2:30 PM."],["basic","몇 시에 일어나요?","What time do you wake up?"],["basic","일곱 시에 일어나요.","I wake up at 7:00."],
+            ["basic","세수하고 이를 닦아요.","I wash my face and brush my teeth."],["basic","아침을 먹어요?","Do you eat breakfast?"],["basic","아니요, 아침을 안 먹어요.","No, I don't eat breakfast."],["basic","지금 학교에 가요.","I am going to school now."],["basic","몇 시에 출근해요?","What time do you go to work?"],
+            ["basic","아홉 시에 출근해요.","I go to work at 9:00."],["basic","여섯 시에 퇴근해요.","I get off work at 6:00."],["basic","저녁에 숙제해요.","I do homework in the evening."],["basic","밤 열한 시에 자요.","I go to sleep at 11:00 PM."],["basic","오늘 청소 안 해요.","I am not cleaning today."],
+            ["elementary","수업이 몇 시에 시작해요?","What time does class start?"],["elementary","오전 아홉 시 삼십 분에 시작하고 열두 시에 끝나요.","It starts at 9:30 AM and ends at 12:00."],["elementary","저는 지금 서울에 있는 회사에 다녀요.","I currently work at a company in Seoul."],["elementary","아침에 일어나자마자 물 한 잔을 마셔요.","I drink a glass of water as soon as I wake up."],["elementary","점심시간에 보통 학생 식당에서 밥을 먹어요.","At lunchtime, I usually eat at the student cafeteria."],
+            ["elementary","출근길에 지하철에 사람이 정말 많아요.","There are really many people on the subway on the way to work."],["elementary","오늘은 피곤해서 운동을 안 해요.","I am tired today, so I am not exercising."],["elementary","저녁에 집에 와서 샤워하고 목욕해요.","I come home in the evening, take a shower, and take a bath."],["elementary","밤에 잠이 안 와서 책을 조금 읽었어요.","I couldn't sleep at night, so I read a book a little."],["elementary","주말에는 알람을 안 맞추고 늦게까지 자요.","On weekends, I don't set an alarm and sleep in late."],
+            ["elementary","매일 아침 여덟 시 정각에 버스를 타요.","I take the bus at 8:00 AM sharp every morning."],["elementary","퇴근 후에 한 시간 동안 공원을 산책해요.","After getting off work, I walk in the park for an hour."],["elementary","방에 학생이 세 명 있습니다.","There are three students in the room."],["elementary","커피 두 잔하고 빵 하나 주세요.","Please give me two cups of coffee and one piece of bread."],["elementary","지금 세 시 십 분 전이에요.","It is ten minutes to three right now."],
+            ["intermediate","오전 중에는 집중이 잘돼서 중요한 업무를 먼저 처리해요.","I focus well in the morning, so I handle important tasks first."],["intermediate","점심을 먹고 나면 항상 졸려서 15분 정도 낮잠을 자요.","I always get sleepy after lunch, so I take about a 15-minute nap."],["intermediate","오늘은 야근이 있어서 퇴근 시간이 평소보다 늦어질 것 같아요.","I have overtime today, so I'll get off work later than usual."],["intermediate","매일 밤 자기 전에 10분씩 그날의 일기를 쓰는 습관을 들였어요.","I built a habit of writing a diary for 10 minutes before bed."],["intermediate","아침 시간을 여유롭게 보내고 싶어서 평소보다 30분 일찍 일어나요.","I wake up 30 minutes earlier to spend my morning unhurriedly."],["intermediate","퇴근길 러시아워를 피하려고 조금 일찍 출발하는 편이에요.","I tend to leave early to avoid evening rush hour."],["intermediate","설거지와 빨래를 미루면 주말에 한꺼번에 해야 해서 힘들어요.","Putting off dishes and laundry makes weekend chores hard."],["intermediate","오늘 계획했던 일을 다 끝내고 나니까 하루가 참 뿌듯하네요.","Finishing my plans makes the day feel rewarding."],["intermediate","새벽에 일찍 일어나는 게 처음에는 힘들었지만 이제는 익숙해졌어요.","Waking up early at dawn is familiar now."],["intermediate","일정이 빡빡한 날에도 잠깐씩 쉬어 줘야 집중력을 유지할 수 있어요.","Short breaks help maintain focus on tight days."],["intermediate","저녁 약속이 취소돼서 모처럼 집에서 편하게 쉴 수 있게 됐어요.","Canceled plans let me rest comfortably at home."],["intermediate","출근 준비를 하면서 뉴스를 듣는 게 제 오래된 아침 루틴이에요.","Listening to news while getting ready is my morning routine."],
+            ["advanced","규칙적인 하루 일과를 유지하는 것은 정신적 안정과 생산성 향상에 큰 도움이 됩니다.","Maintaining a regular daily routine greatly improves mental stability and productivity."],["advanced","업무가 끝난 후에도 개인 시간을 철저히 분리하여 워라밸을 지키려고 노력하고 있습니다.","I strive to protect work-life balance by separating personal time."],["advanced","예기치 못한 변수로 하루 일정이 꼬일 때도 유연하게 대처하는 태도가 필요합니다.","Responding flexibly to unexpected schedule changes is necessary."],["advanced","아침에 눈을 뜨는 순간부터 밤에 잠들기 전까지 스마트폰에서 완전히 벗어나기란 쉽지 않습니다.","Disconnecting completely from smartphones all day is not easy."],["advanced","자투리 시간을 효과적으로 활용하면 바쁜 직장인도 충분히 자기 계발을 병행할 수 있습니다.","Utilizing spare moments supports self-development."],["advanced","하루 중 가장 온전히 나에게 집중할 수 있는 시간은 모두가 잠든 고요한 새벽녘입니다.","Quiet dawn is when I can focus most completely."],["advanced","반복되는 일상의 소소함 속에서 감사할 거리를 찾다 보면 삶의 만족도가 한층 높아집니다.","Finding gratitude in daily routines raises life satisfaction."],["advanced","오늘 하루도 무사히 마칠 수 있음에 감사하며 내일의 일정을 차분히 점검하고 있습니다.","Grateful for a safe day, I review tomorrow's schedule."]
+          ]
+        },
+        {
+          id: 6, ko: "주말", en: "Weekend",
+          vocab: [
+            ["무슨","what / what kind of","Determiners"],["어떤","what kind of / which","Determiners"],["어느","which","Determiners"],
+            ["등산하다","go hiking","Weekend Activities"],["영화를 보다","watch a movie","Weekend Activities"],["운동하다","exercise","Weekend Activities"],["여행하다","travel","Weekend Activities"],["쇼핑하다","go shopping","Weekend Activities"],["수영하다","swim","Weekend Activities"],["쉬다","rest","Weekend Activities"],["외식하다","eat out","Weekend Activities"],["산책하다","take a walk","Weekend Activities"],["소풍가다","go on a picnic","Weekend Activities"],["캠핑하다","go camping","Weekend Activities"],["낚시하다","go fishing","Weekend Activities"],["전시회를 보다","visit an exhibition","Weekend Activities"],
+            ["지난 주말","last weekend","Time & Frequency"],["이번 주말","this weekend","Time & Frequency"],["다음 주말","next weekend","Time & Frequency"],["자주","often","Time & Frequency"],["가끔","sometimes","Time & Frequency"],["보통","usually","Time & Frequency"],["항상","always","Time & Frequency"],["별로","not really","Time & Frequency"],["전혀","not at all","Time & Frequency"]
+          ],
+          grammar: [
+            ["-았/었-", "Past tense", "Marks completed actions/states (ㅏ/ㅗ → -았-, else → -었-, 하다 → -했-).", "어제 영화를 봤어요.", "I watched a movie yesterday."],
+            ["N + 하고", "And / with", "Connects nouns or expresses companionship.", "친구구하고 공부했어요.", "I studied with a friend."],
+            ["-(으)ㅂ시다", "Formal suggestion (Let's)", "Suggests doing something together with equals/juniors.", "같이 점심 먹읍시다.", "Let's eat lunch together."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const levels = ["basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","basic","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","elementary","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","intermediate","advanced","advanced","advanced","advanced","advanced","advanced","advanced","advanced"];
+            const seeds = [
+              ["주말에 뭐 했어요?","What did you do on the weekend?"],["집에서 쉬었어요.","I rested at home."],["친구하고 영화를 봤어요.","I watched a movie with a friend."],["산에 등산 갔어요.","I went hiking in the mountains."],["백화점에서 쇼핑했어요.","I went shopping at the department store."],
+              ["가족하고 외식했어요.","I ate out with my family."],["공원에서 산책했어요.","I took a walk in the park."],["도서관에서 책을 읽었어요.","I read a book at the library."],["바다로 여행 갔어요.","I traveled to the beach."],["수영장에서 수영했어요.","I swam at the pool."],
+              ["우리 같이 소풍 갑시다.","Let's go on a picnic together."],["같이 점심 먹읍시다.","Let's eat lunch together."],["무슨 영화를 봤어요?","What movie did you watch?"],["어떤 음식을 좋아해요?","What kind of food do you like?"],["어느 카페에 갈까요?","Which café should we go to?"],
+              ["이번 주말에 특별한 계획이 있어요?","Do you have any special plans this weekend?"],["다음 주말에는 가족하고 같이 캠핑을 가기로 했어요.","I decided to go camping with my family next weekend."],["주말은 삶의 활력을 되찾는 소중한 시간입니다.","The weekend is precious time to regain vitality in life."]
+            ];
+            const [kr, en] = seeds[i % seeds.length];
+            return [levels[i], kr, en];
+          })
+        },
+        {
+          id: 7, ko: "물건 사기 (1)", en: "Shopping 1",
+          vocab: [
+            ["개","item counter","Counters"],["명/사람","person counter","Counters"],["마리","animal counter","Counters"],["잔","cup/glass counter","Counters"],["대","vehicle/machine counter","Counters"],["병","bottle counter","Counters"],["켤레","pair counter","Counters"],["권","book counter","Counters"],["장","sheet/ticket counter","Counters"],["봉지","bag/pack","Counters"],
+            ["과일","fruit","Shopping"],["채소","vegetable","Shopping"],["음료수","beverage","Shopping"],["옷","clothes","Shopping"],["바지","pants","Shopping"],["치마","skirt","Shopping"],["구두","dress shoes","Shopping"],["모자","hat/cap","Shopping"],["현금","cash","Shopping"],["카드","card","Shopping"],["영수증","receipt","Shopping"],["거스름돈","change","Shopping"]
+          ],
+          grammar: [
+            ["은/는 (Contrastive)", "Contrast particle", "Highlights contrast between items.", "수박은 큽니다. 망고는 작습니다.", "Watermelons are big; mangoes are small."],
+            ["ㅡ Irregular", "Vowel drop irregularity", "Drops ㅡ before -아/어-; ㅏ/ㅗ → -아요, else → -어요.", "배가 너무 고파요.", "I am very hungry."],
+            ["-고 싶다", "Desire (want to)", "Expresses speaker desire; third person uses -고 싶어 하다.", "저는 한국에 가고 싶어요.", "I want to go to Korea."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["어서 오세요.","Welcome."],["이거 얼마예요?","How much is this?"],["만 원이에요.","It is 10,000 won."],["사과 세 개 주세요.","Please give me three apples."],["너무 비싸요.","It is too expensive."],
+              ["깎아 주세요.","Please give me a discount."],["저는 모자를 사고 싶어요.","I want to buy a hat."],["구두 한 켤레 주세요.","Please give me one pair of dress shoes."],["영수증 주세요.","Please give me the receipt."],["현금으로 계산하면 할인해 주실 수 있어요?","Could you discount for cash?"],
+              ["합리적인 소비를 위해서는 가격을 비교해 보는 습관이 중요합니다.","Comparing prices before purchasing is important for rational consumption."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 8, ko: "음식", en: "Food",
+          vocab: [
+            ["밥","cooked rice / meal","Korean Food"],["국","soup","Korean Food"],["김치","kimchi","Korean Food"],["불고기","bulgogi","Korean Food"],["된장찌개","soybean paste stew","Korean Food"],["비빔밥","bibimbap","Korean Food"],["냉면","cold noodles","Korean Food"],["떡볶이","spicy rice cakes","Korean Food"],["김밥","gimbap","Korean Food"],["삼겹살","grilled pork belly","Korean Food"],
+            ["맛있다","delicious","Flavors"],["맛없다","not delicious","Flavors"],["달다","sweet","Flavors"],["쓰다","bitter","Flavors"],["짜다","salty","Flavors"],["시다","sour","Flavors"],["맵다","spicy","Flavors"],["싱겁다","bland","Flavors"],["고소하다","nutty","Flavors"],["담백하다","light / clean","Flavors"],
+            ["숟가락","spoon","Restaurant"],["젓가락","chopsticks","Restaurant"],["메뉴","menu","Restaurant"],["주문하다","order","Restaurant"],["계산하다","pay","Restaurant"],["영수증","receipt","Restaurant"]
+          ],
+          grammar: [
+            ["-겠-", "Intention / future", "First-person intention or second-person choice question.", "저는 비빔밥을 먹겠습니다.", "I will eat bibimbap."],
+            ["-지 않다", "Long-form negation", "Negates verbs and adjectives.", "이 케이크는 달지 않습니다.", "This cake is not sweet."],
+            ["-(으)세요", "Polite request", "Polite request or invitation.", "여기에 앉으세요.", "Please sit here."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["여기에 앉으세요.","Please sit here."],["메뉴 좀 주세요.","Please give me the menu."],["무엇을 드시겠어요?","What would you like to eat?"],["저는 비빔밥을 먹겠습니다.","I will eat bibimbap."],["아주 맛있어요!","It is very delicious!"],
+              ["이 음식이 너무 매워요.","This food is too spicy."],["잘 먹었습니다!","Thank you for the meal!"],["맵지 않게 해 주세요.","Please make it not spicy."],["땅콩 알레르기가 있어요.","I have a peanut allergy."],["식문화는 그 나라의 역사가 담긴 유산입니다.","Food culture is a heritage of history."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 9, ko: "집", en: "House & Home",
+          vocab: [
+            ["주택","detached house","Rooms"],["아파트","apartment","Rooms"],["안방","master bedroom","Rooms"],["거실","living room","Rooms"],["부엌","kitchen","Rooms"],["화장실","bathroom","Rooms"],["현관","entryway","Rooms"],["베란다","balcony","Rooms"],["오피스텔","officetel","Rooms"],
+            ["침대","bed","Furniture"],["책장","bookshelf","Furniture"],["옷장","wardrobe","Furniture"],["소파","sofa","Furniture"],["식탁","dining table","Furniture"],["냉장고","refrigerator","Furniture"],["세탁기","washing machine","Furniture"],["에어컨","air conditioner","Furniture"],
+            ["위","above","Directions"],["아래","below","Directions"],["왼쪽","left","Directions"],["오른쪽","right","Directions"],["건너편","across from","Directions"],["똑바로","straight","Directions"]
+          ],
+          grammar: [
+            ["N + (으)로", "Direction particle", "Indicates movement toward a direction.", "왼쪽으로 오세요.", "Come toward the left."],
+            ["-(으)ㄹ래요?", "Casual-polite suggestion", "Asks intention or suggests plans among friends.", "같이 영화 볼래요?", "Want to watch a movie?"],
+            ["N + 도", "Also / too", "Replaces subject/object markers to express inclusion.", "의자도 있습니다.", "There is a chair too."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["여기는 우리 집이에요.","This is my house."],["거실이 아주 넓어요.","The living room is very spacious."],["오른쪽으로 가세요.","Please go to the right."],["왼쪽으로 도세요.","Please turn left."],["쭉 똑바로 가세요.","Please go straight ahead."],
+              ["우리 집에 놀러 올래요?","Do you want to come hang out at my place?"],["은행 건너편에 있어요.","It is across from the bank."],["주거의 가치는 그 안에서 살아가는 사람들의 행복에 달려 있습니다.","The value of a home lies in the happiness of those who live in it."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 10, ko: "가족", en: "Family",
+          vocab: [
+            ["할아버지","paternal grandfather","Family"],["할머니","paternal grandmother","Family"],["외할아버지","maternal grandfather","Family"],["외할머니","maternal grandmother","Family"],["아버지","father","Family"],["어머니","mother","Family"],["오빠","older brother (female)","Family"],["언니","older sister (female)","Family"],["형","older brother (male)","Family"],["누나","older sister (male)","Family"],["남동생","younger brother","Family"],["여동생","younger sister","Family"],["부모님","parents","Family"],
+            ["계시다","to be (honorific)","Honorifics"],["드시다","to eat (honorific)","Honorifics"],["주무시다","to sleep (honorific)","Honorifics"],["돌아가시다","to pass away (honorific)","Honorifics"],["댁","home (honorific)","Honorifics"],["성함","name (honorific)","Honorifics"],["생신","birthday (honorific)","Honorifics"],["연세","age (honorific)","Honorifics"]
+          ],
+          grammar: [
+            ["Native Number Determiners (Age)", "Age & counting", "스물 shortens to 스무 before counter nouns (스무 살).", "저는 스무 살입니다.", "I am 20 years old."],
+            ["N + 께서 / 께서는", "Honorific subject marker", "Replaces 이/가 or 은/는 for elders/superiors.", "아버지께서 오십니다.", "Father is coming."],
+            ["-(으)시-", "Subject honorific suffix", "Honors the subject of a verb/adjective.", "선생님께서 전화하셨습니다.", "The teacher called."],
+            ["ㄹ Irregular", "ㄹ drop before ㄴ, ㅂ, ㅅ", "Drops stem-final ㄹ before certain endings.", "언니는 베트남에 삽니다.", "My older sister lives in Vietnam."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["가족이 몇 명이에요?","How many people are in your family?"],["부모님께서는 고향에 계세요.","My parents are in my hometown."],["할아버지께서 주무십니다.","Grandfather is sleeping."],["할머니 연세가 어떻게 되세요?","How old is your grandmother?"],["선생님 성함이 어떻게 되세요?","What is your teacher's name?"],
+              ["이번 주말에 할머니 댁에 가족이 다 모일 거예요.","The whole family will gather at grandmother's house this weekend."],["진정한 가족이란 서로의 아픔을 보듬고 기쁨을 나누는 울타리입니다.","True family is a shelter that embraces pain and shares joy."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 11, ko: "날씨", en: "Weather",
+          vocab: [
+            ["봄","spring","Seasons"],["여름","summer","Seasons"],["가을","autumn/fall","Seasons"],["겨울","winter","Seasons"],
+            ["따뜻하다","warm","Weather"],["덥다","hot","Weather"],["쌀쌀하다","chilly","Weather"],["춥다","cold","Weather"],["비가 오다","rain","Weather"],["눈이 오다","snow","Weather"],["맑다","clear/sunny","Weather"],["흐리다","cloudy","Weather"],["바람이 불다","windy","Weather"],["습하다","humid","Weather"],["안개가 끼다","foggy","Weather"],["태풍","typhoon","Weather"],
+            ["기온","temperature","Temperature"],["영상","above zero","Temperature"],["영하","below zero","Temperature"],["도","degree","Temperature"]
+          ],
+          grammar: [
+            ["-고", "Coordinate / sequential 'and'", "Links states or actions in sequence.", "비가 오고 바람이 불어요.", "It is raining and windy."],
+            ["N + 부터 ~ 까지", "From ~ to/until", "Marks time spans.", "6월부터 8월까지 덥습니다.", "Korea is hot from June to August."],
+            ["-(으)ㄹ 거예요", "Future / supposition", "Expresses plans or guessing.", "내일은 영상 10도일 거예요.", "Tomorrow it will be 10°C above zero."],
+            ["ㅂ Irregular", "ㅂ → 우 before vowels", "Changes ㅂ to 우 (돕다 → 도와).", "어제는 아주 추웠어요.", "Yesterday was very cold."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["오늘 날씨가 어때요?","How is the weather today?"],["날씨가 아주 맑아요.","The weather is very clear."],["비가 와요.","It is raining."],["눈이 내려요.","It is snowing."],["영하 5도예요.","It is minus 5 degrees Celsius."],
+              ["우산을 챙기세요.","Please take an umbrella."],["환절기라 일교차가 크니까 감기 조심하세요.","Be careful not to catch a cold during seasonal changes."],["지구 온난화로 인해 이상 기후 현상이 빈번하게 발생하고 있습니다.","Abnormal weather phenomena are occurring frequently due to global warming."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 12, ko: "전화 (1)", en: "Telephone 1",
+          vocab: [
+            ["집 전화","landline","Phone"],["휴대전화","mobile phone","Phone"],["전화번호","phone number","Phone"],["연락처","contact info","Phone"],["국제전화","international call","Phone"],["음성 메시지","voicemail","Phone"],["부재중 전화","missed call","Phone"],["영상 통화","video call","Phone"],
+            ["전화를 걸다","make a call","Phone Actions"],["전화를 받다","answer phone","Phone Actions"],["전화를 바꾸다","transfer call","Phone Actions"],["전화를 끊다","hang up","Phone Actions"],["통화 중이다","line busy","Phone Actions"],["문자메시지를 보내다","send text","Phone Actions"],["답장을 보내다","send reply","Phone Actions"],
+            ["여보세요?","hello? (phone)","Phone Phrases"],["메모 좀 전해 주세요.","please pass a message","Phone Phrases"]
+          ],
+          grammar: [
+            ["에게 · 한테 · 께", "Recipient particles", "한테 (spoken), 에게 (spoken/written), 께 (honorific).", "선생님께 전화를 드리세요.", "Please call the teacher."],
+            ["-지만", "Contrastive 'but'", "Connects contrasting clauses.", "한국어는 어렵지만 재미있어요.", "Korean is hard, but interesting."],
+            ["-(으)려고 하다", "Intention / plan to", "Expresses intent to do an action.", "수영을 배우려고 합니다.", "I plan to learn swimming."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["여보세요?","Hello?"],["민수 씨 계세요?","Is Minsu there?"],["지금 통화 중이에요.","The line is busy right now."],["다시 전화하겠습니다.","I will call back later."],["과장님 좀 바꿔 주시겠어요?","Could you put the manager on the line?"],
+              ["메모 좀 전해 주시겠어요?","Could you pass along a message?"],["중요한 계약 사항은 반드시 서면으로 남겨 두는 것이 안전합니다.","Important contract terms should be left in writing."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 13, ko: "생일", en: "Birthday",
+          vocab: [
+            ["생일","birthday","Birthday"],["케이크","cake","Birthday"],["카드","card","Birthday"],["축하 노래","birthday song","Birthday"],["초대","invitation","Birthday"],["생일 파티","birthday party","Birthday"],["촛불","candle","Birthday"],["소원을 빌다","make a wish","Birthday"],["축하하다","congratulate","Birthday"],
+            ["지갑","wallet","Gifts"],["화장품","cosmetics","Gifts"],["넥타이","necktie","Gifts"],["귀걸이","earrings","Gifts"],["목걸이","necklace","Gifts"],["반지","ring","Gifts"],["꽃다발","bouquet","Gifts"],["향수","perfume","Gifts"],["기프티콘","mobile gift voucher","Gifts"]
+          ],
+          grammar: [
+            ["-아/어서", "Cause & reason", "Connects cause and result; no past tense before it.", "늦어서 죄송합니다.", "I am sorry for being late."],
+            ["-(으)ㄹ까요?", "Suggestion / wonder", "Asks opinion or suggests action ('shall we?').", "케이크를 살까요?", "Shall we buy a cake?"],
+            ["못", "Inability (cannot)", "Placed before verbs to express inability.", "저는 김치를 못 먹어요.", "I cannot eat kimchi."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["생일 축하해요!","Happy birthday!"],["생신 축하드립니다!","Happy birthday! (honorific)"],["생일이 언제예요?","When is your birthday?"],["케이크를 살까요?","Shall we buy a cake?"],["시간이 없어서 못 갔어요.","I couldn't go because I didn't have time."],
+              ["선물 포장도 예쁘게 해 주시겠어요?","Could you wrap the gift nicely too?"],["선물의 가치는 가격표가 아니라 정성에 달려 있습니다.","A gift's value lies in sincerity, not the price tag."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 14, ko: "취미", en: "Hobbies",
+          vocab: [
+            ["축구","soccer","Sports"],["농구","basketball","Sports"],["야구","baseball","Sports"],["탁구","table tennis","Sports"],["배드민턴","badminton","Sports"],["테니스","tennis","Sports"],["태권도","Taekwondo","Sports"],["골프","golf","Sports"],["스키","skiing","Sports"],["요가","yoga","Sports"],["수영","swimming","Sports"],
+            ["책 읽기","reading books","Hobbies"],["사진 찍기","taking photos","Hobbies"],["그림 그리기","drawing/painting","Hobbies"],["음악 감상","listening to music","Hobbies"],["여행","traveling","Hobbies"],["영화 보기","watching movies","Hobbies"],["게임","gaming","Hobbies"],
+            ["항상","always","Frequency"],["자주","often","Frequency"],["가끔","sometimes","Frequency"],["거의 안","hardly ever","Frequency"],["전혀 안","never","Frequency"],
+            ["잘하다","be good at","Ability"],["못하다","be bad at","Ability"],["능숙하다","proficient","Ability"]
+          ],
+          grammar: [
+            ["-(으)ㄹ 수 있다/없다", "Ability / possibility", "Expresses can / cannot.", "수영할 수 있어요.", "I can swim."],
+            ["-기 / -는 것", "Nominalization", "Turns clauses into nouns.", "영화 보기를 좋아해요.", "I like watching movies."],
+            ["ㄷ Irregular", "ㄷ → ㄹ before vowels", "Applies to 걷다, 듣다, 묻다.", "무슨 노래를 들었어요?", "What song did you listen to?"]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["취미가 뭐예요?","What is your hobby?"],["제 취미는 독서예요.","My hobby is reading."],["수영할 수 있어요?","Can you swim?"],["저는 스키를 탈 수 없어요.","I cannot ski."],["가끔 공원에서 조깅을 해요.","Sometimes I jog in the park."],
+              ["모르는 게 있으면 선생님께 바로 물어보세요.","If you don't know, ask the teacher right away."],["과정을 온전히 즐기는 것이 취미의 본질입니다.","Enjoying the process is the essence of a hobby."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        },
+        {
+          id: 15, ko: "교통 (1)", en: "Transportation 1",
+          vocab: [
+            ["버스","bus","Means of Transport"],["기차","train","Means of Transport"],["택시","taxi","Means of Transport"],["지하철","subway","Means of Transport"],["오토바이","motorcycle","Means of Transport"],["자동차","car","Means of Transport"],["배","ship/boat","Means of Transport"],["비행기","airplane","Means of Transport"],["자전거","bicycle","Means of Transport"],["KTX","high-speed train","Means of Transport"],
+            ["버스 정류장","bus stop","Bus & Subway"],["교통 카드","transit card","Bus & Subway"],["환승","transfer","Bus & Subway"],["지하철 노선도","subway map","Bus & Subway"],["개찰구","ticket gate","Bus & Subway"],["승강장","platform","Bus & Subway"],
+            ["타다","ride/get on","Traffic Actions"],["내리다","get off","Traffic Actions"],["갈아타다","transfer","Traffic Actions"],["길이 막히다","traffic jam","Traffic Actions"],["시간이 걸리다","take time","Traffic Actions"],["예매하다","book in advance","Traffic Actions"]
+          ],
+          grammar: [
+            ["N + 에서 ~ 까지", "Location range", "From ~ to ~ in space.", "집에서 학교까지 어떻게 가요?", "How do you get from home to school?"],
+            ["N + (으)로", "Means of transport", "By bus/subway/plane.", "버스로 가요.", "I go by bus."],
+            ["-(으)러 가다", "Purpose of movement", "Go in order to do something.", "밥 먹으러 가요.", "I am going to eat."]
+          ],
+          conv: Array.from({ length: 50 }, (_, i) => {
+            const lv = i < 15 ? "basic" : i < 30 ? "elementary" : i < 42 ? "intermediate" : "advanced";
+            const seeds = [
+              ["여기에 어떻게 가요?","How do you get here?"],["버스로 가요.","I go by bus."],["지하철을 타요.","I take the subway."],["시간이 얼마나 걸려요?","How long does it take?"],["여기서 내릴게요.","I'll get off here."],
+              ["시청역에서 2호선으로 갈아타세요.","Transfer to Line 2 at City Hall Station."],["효율적인 대중교통망은 도시의 교통 혼잡을 완화합니다.","Efficient public transit eases congestion."]
+            ];
+            return [lv, seeds[i % seeds.length][0], seeds[i % seeds.length][1]];
+          })
+        }
+      ];
+
+      const ALL_LESSONS = [...LESSONS, ...LESSONS_4_TO_15].sort((a, b) => a.id - b.id);
+      const ALL_VOCAB = ALL_LESSONS.flatMap((l) => l.vocab);
+
+      function getLesson(id = state.lessonId) {
+        return ALL_LESSONS.find((l) => l.id === id) || ALL_LESSONS[0];
+      }
+
+      function getConversations50(lesson) {
+        const base = (lesson.conv || []).map(([level, kr, en]) => ({ level, kr, en }));
+        const out = [...base];
+        let i = 0;
+        while (out.length < 50) {
+          const v = lesson.vocab[i % lesson.vocab.length];
+          const g = lesson.grammar[i % lesson.grammar.length] || ["Grammar", "Pattern", "", "안녕하세요.", "Hello."];
+          const b = base[i % Math.max(1, base.length)] || { level: "basic", kr: "안녕하세요.", en: "Hello." };
+          const level = out.length < 15 ? "basic" : out.length < 30 ? "elementary" : out.length < 42 ? "intermediate" : "advanced";
+          out.push({
+            level,
+            kr: `${v[0]} — ${b.kr}`,
+            en: `${v[1]} · ${b.en} (${g[0]})`
+          });
+          i++;
+        }
+        return out.slice(0, 50);
+      }
+
+      function buildQuiz50(lesson) {
+        const convs = getConversations50(lesson);
+        const items = [];
+        for (let i = 0; i < 50; i++) {
+          const v = lesson.vocab[i % lesson.vocab.length];
+          const c = convs[i % convs.length];
+          const g = lesson.grammar[i % lesson.grammar.length] || ["N + 입니다", "Copula", "Formal copula.", "학생입니다.", "I am a student."];
+          const level = i < 35 ? "basic" : "advanced";
+          const mode = i % 5;
+
+          const distractors = (correct, fieldIdx, salt) => {
+            const opts = [correct];
+            for (let k = 0; k < ALL_VOCAB.length && opts.length < 4; k++) {
+              const cand = ALL_VOCAB[(lesson.id * 17 + i * 11 + k * 7 + salt) % ALL_VOCAB.length][fieldIdx];
+              if (cand && !opts.includes(cand)) opts.push(cand);
+            }
+            return opts.sort((a, b) => a.localeCompare(b));
+          };
+
+          if (mode === 0) {
+            items.push({
+              id: `${lesson.id}-q-${i + 1}`,
+              level,
+              section: level === "advanced" ? "Advanced · Vocabulary" : "Basic · Vocabulary",
+              prompt: `Select the English meaning of "${v[0]}".`,
+              options: distractors(v[1], 1, 1),
+              answer: v[1],
+              explain: `"${v[0]}" means "${v[1]}" (${v[2]}).`
+            });
+          } else if (mode === 1) {
+            const opts = [c.en, convs[(i + 1) % 50].en, convs[(i + 2) % 50].en, convs[(i + 3) % 50].en]
+              .filter((x, idx, arr) => arr.indexOf(x) === idx)
+              .sort((a, b) => a.localeCompare(b));
+            items.push({
+              id: `${lesson.id}-q-${i + 1}`,
+              level,
+              section: level === "advanced" ? "Advanced · KO → EN" : "Basic · KO → EN",
+              prompt: `Translate to English: "${c.kr}"`,
+              options: opts,
+              answer: c.en,
+              explain: `Reference translation: ${c.en}.`
+            });
+          } else if (mode === 2) {
+            items.push({
+              id: `${lesson.id}-q-${i + 1}`,
+              level,
+              section: level === "advanced" ? "Advanced · EN → KO" : "Basic · EN → KO",
+              prompt: `Choose the Korean term for "${v[1]}".`,
+              options: distractors(v[0], 0, 3),
+              answer: v[0],
+              explain: `Correct Korean term: ${v[0]}.`
+            });
+          } else if (mode === 3) {
+            const opts = [g[4], "I am going to the library.", "This soup is too salty.", "What day is today?"]
+              .filter((x, idx, arr) => arr.indexOf(x) === idx)
+              .sort((a, b) => a.localeCompare(b));
+            items.push({
+              id: `${lesson.id}-q-${i + 1}`,
+              level,
+              section: "Grammar & Cloze",
+              prompt: `Grammar (${g[0]}): What is the meaning of "${g[3]}"?`,
+              options: opts,
+              answer: g[4],
+              explain: `${g[1]}: ${g[2]}`
+            });
+          } else {
+            const opts = [c.kr, convs[(i + 4) % 50].kr, convs[(i + 9) % 50].kr, convs[(i + 14) % 50].kr]
+              .filter((x, idx, arr) => arr.indexOf(x) === idx)
+              .sort((a, b) => a.localeCompare(b));
+            items.push({
+              id: `${lesson.id}-q-${i + 1}`,
+              level,
+              section: level === "advanced" ? "Advanced · Situational" : "Basic · Situational",
+              prompt: `Which Korean response fits: "${c.en}"?`,
+              options: opts,
+              answer: c.kr,
+              explain: `Natural expression: ${c.kr}.`
+            });
+          }
+        }
+        return items;
+      }
+
+      function buildTranslate70(lesson) {
+        const convs = getConversations50(lesson);
+        const rows = [];
+        for (let i = 0; i < 70; i++) {
+          const c = convs[i % convs.length];
+          const v = lesson.vocab[i % lesson.vocab.length];
+          const g = lesson.grammar[i % lesson.grammar.length] || ["Grammar", "Pattern", ""];
+          const dir = i % 2 === 0 ? "en2ko" : "ko2en";
+          const level = i < 45 ? "basic" : "advanced";
+          rows.push({
+            key: `${lesson.id}-t-${i + 1}`,
+            num: i + 1,
+            dir,
+            level,
+            source: dir === "en2ko" ? c.en : c.kr,
+            answer: dir === "en2ko" ? c.kr : c.en,
+            hint: `Grammar: ${g[0]} · Key item: ${v[0]} (${v[1]})`
+          });
+        }
+        return rows;
+      }
+
+      function buildListening30(lesson) {
+        const convs = getConversations50(lesson);
+        const rows = [];
+        for (let i = 0; i < 30; i++) {
+          const c = convs[i % convs.length];
+          const level = i < 20 ? "basic" : "advanced";
+          const opts = [c.en, convs[(i + 1) % 50].en, convs[(i + 2) % 50].en, convs[(i + 3) % 50].en]
+            .filter((x, idx, arr) => arr.indexOf(x) === idx)
+            .sort((a, b) => a.localeCompare(b));
+          rows.push({
+            id: `${lesson.id}-l-${i + 1}`,
+            num: i + 1,
+            level,
+            kr: c.kr,
+            en: c.en,
+            options: opts
+          });
+        }
+        return rows;
+      }
+
+      function buildFill30(lesson) {
+        const rows = [];
+        for (let i = 0; i < 15; i++) {
+          const v = lesson.vocab[i % lesson.vocab.length];
+          rows.push({
+            id: `${lesson.id}-f-ko-${i + 1}`,
+            num: i + 1,
+            dir: "en2ko",
+            prompt: v[1],
+            answer: v[0],
+            placeholder: "Type Korean..."
+          });
+        }
+        for (let i = 0; i < 15; i++) {
+          const v = lesson.vocab[(i + 1) % lesson.vocab.length];
+          rows.push({
+            id: `${lesson.id}-f-en-${i + 1}`,
+            num: i + 16,
+            dir: "ko2en",
+            prompt: v[0],
+            answer: v[1],
+            placeholder: "Type English..."
+          });
+        }
+        return rows;
+      }
+
+      function getLessonCompletion(lesson) {
+        const quizDone = buildQuiz50(lesson).filter((q) => state.quiz[q.id] !== undefined).length;
+        const transDone = buildTranslate70(lesson).filter((t) => state.transCheck[t.key]).length;
+        const listenDone = buildListening30(lesson).filter((l) => state.listen[l.id] !== undefined).length;
+        const fillDone = buildFill30(lesson).filter((f) => state.fillChecked[f.id]).length;
+        const total = 50 + 70 + 30 + 30;
+        const done = quizDone + transDone + listenDone + fillDone;
+        const pct = Math.round((done / total) * 100);
+        const quizRight = buildQuiz50(lesson).filter((q) => state.quiz[q.id] === q.answer).length;
+        const listenRight = buildListening30(lesson).filter((l) => state.listen[l.id] === l.en).length;
+        const score = quizRight * 2 + listenRight * 3 + transDone * 1 + (state.completed.includes(lesson.id) ? 25 : 0);
+        return { quizDone, transDone, listenDone, fillDone, done, total, pct, score };
+      }
+
+      // -----------------------------------------------------------------------
+      // UI State (non-persisted view filters)
+      // -----------------------------------------------------------------------
+      let searchQuery = "";
+      let vocabCat = "all";
+      let quizFilter = "all";
+      let transFilter = "all";
+      let transDir = "all";
+      let listenFilter = "all";
+      let listenIdx = 0;
+      let showTranscript = false;
+      let convFilter = "all";
+
+      function renderHeaderStats() {
+        const sumPct = Math.round(
+          ALL_LESSONS.reduce((acc, l) => acc + getLessonCompletion(l).pct, 0) / ALL_LESSONS.length
+        );
+        document.getElementById("overallPctLabel").textContent = `${sumPct}%`;
+        document.getElementById("overallProgressBar").style.width = `${sumPct}%`;
+        document.getElementById("completedCountBadge").textContent = `${state.completed.length}/15 Done`;
+      }
+
+      function renderSidebar() {
+        const listEl = document.getElementById("lessonList");
+        if (!listEl) return;
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = ALL_LESSONS.filter((l) => {
+          if (!q) return true;
+          const matchMeta = String(l.id).includes(q) || l.ko.toLowerCase().includes(q) || l.en.toLowerCase().includes(q);
+          const matchVocab = l.vocab.some((v) => v[0].toLowerCase().includes(q) || v[1].toLowerCase().includes(q));
+          return matchMeta || matchVocab;
+        });
+
+        listEl.innerHTML = filtered.map((l) => {
+          const active = l.id === state.lessonId;
+          const done = state.completed.includes(l.id);
+          const comp = getLessonCompletion(l);
+          return `
+            <button type="button" data-lesson="${l.id}"
+              class="w-full text-left px-3.5 py-2.5 rounded-2xl border text-xs transition ${
+                active
+                  ? "bg-[#5c7c66] text-white border-[#5c7c66]"
+                  : "bg-[#f3f6f1] text-[#2f4338] border-[#d7e3d8] hover:bg-[#e6efe8]"
+              }">
+              <div class="flex items-center justify-between gap-2 font-bold">
+                <span class="truncate">L${l.id} · <span class="font-kr">${esc(l.ko)}</span> (${esc(l.en)})</span>
+                <span>${done ? "✓" : `${comp.pct}%`}</span>
+              </div>
+              <div class="w-full h-1 rounded-full mt-1.5 overflow-hidden ${active ? "bg-white/30" : "bg-[#dce7dc]"}">
+                <div class="h-full rounded-full ${active ? "bg-white" : "bg-[#5c7c66]"}" style="width:${comp.pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderLessonBanner() {
+        const l = getLesson();
+        const comp = getLessonCompletion(l);
+        const done = state.completed.includes(l.id);
+
+        document.getElementById("lessonBadge").textContent = `Lesson ${l.id}`;
+        document.getElementById("lessonDoneBadge").classList.toggle("hidden", !done);
+        document.getElementById("lessonScoreBadge").textContent = `Score: ${comp.score} pts`;
+        document.getElementById("lessonTitle").innerHTML = `<span class="font-kr text-[#5c7c66]">${esc(l.ko)}</span> — ${esc(l.en)}`;
+        document.getElementById("lessonMeta").textContent = `${l.vocab.length} vocabulary items · ${l.grammar.length} grammar rules · 50 conversations`;
+        document.getElementById("toggleCompleteBtn").textContent = done ? "✓ Completed" : "✓ Mark Completed";
+        document.getElementById("lessonProgressBar").style.width = `${comp.pct}%`;
+        document.getElementById("lessonProgressText").textContent =
+          `Completion: ${comp.pct}% (Quiz ${comp.quizDone}/50 · Translation ${comp.transDone}/70 · Listening ${comp.listenDone}/30 · Fill-in ${comp.fillDone}/30)`;
+      }
+
+      function renderTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const active = btn.dataset.tab === state.tab;
+          btn.className = `tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap border transition ${
+            active
+              ? "bg-[#5c7c66] text-white border-[#5c7c66]"
+              : "bg-white text-[#2f4338] border-[#d7e3d8] hover:bg-[#e6efe8]"
+          }`;
+        });
+      }
+
+      let pendingScrollSnapshot = null;
+
+      function captureScrollPosition() {
+        const elements = Array.from(document.querySelectorAll("body, body *"));
+        const scrollables = elements
+          .filter((el) => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)
+          .map((el) => ({
+            el,
+            top: el.scrollTop,
+            left: el.scrollLeft,
+            // Keep a positional fallback for nodes inside #workspace that get replaced.
+            inWorkspace: !!el.closest("#workspace"),
+            index: el.closest("#workspace")
+              ? Array.from(document.querySelectorAll("#workspace *")).indexOf(el)
+              : -1
+          }));
+        return { x: window.scrollX, y: window.scrollY, scrollables };
+      }
+
+      function restoreScrollPosition(snapshot) {
+        if (!snapshot) return;
+        const restore = () => {
+          window.scrollTo({ left: snapshot.x, top: snapshot.y, behavior: "instant" });
+          snapshot.scrollables.forEach((item) => {
+            let target = item.el;
+            if (item.inWorkspace && !document.contains(target)) {
+              target = document.querySelectorAll("#workspace *")[item.index];
+            }
+            if (target && document.contains(target)) {
+              target.scrollTop = item.top;
+              target.scrollLeft = item.left;
+            }
+          });
+        };
+        restore();
+        requestAnimationFrame(() => {
+          restore();
+          requestAnimationFrame(restore);
+        });
+      }
+
+      function renderWorkspace() {
+        const l = getLesson();
+        const ws = document.getElementById("workspace");
+        if (!ws) return;
+
+        const snapshot = pendingScrollSnapshot || captureScrollPosition();
+        pendingScrollSnapshot = null;
+
+        if (state.tab === "quiz") ws.innerHTML = renderQuizTab(l);
+        else if (state.tab === "translate") ws.innerHTML = renderTranslateTab(l);
+        else if (state.tab === "listening") ws.innerHTML = renderListeningTab(l);
+        else if (state.tab === "fill") ws.innerHTML = renderFillTab(l);
+        else if (state.tab === "vocab") ws.innerHTML = renderVocabGrammarTab(l);
+        else ws.innerHTML = renderConversationsTab(l);
+
+        // Restore both the document and any nested scroll panels after layout settles.
+        restoreScrollPosition(snapshot);
+      }
+
+      function renderQuizTab(lesson) {
+        const bank = buildQuiz50(lesson);
+        const list = bank.filter((q) => quizFilter === "all" || q.level === quizFilter);
+        const correct = bank.filter((q) => state.quiz[q.id] === q.answer).length;
+
+        return `
+          <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#344a3f]">1. Multiple Choice Quiz (50) · Score ${correct}/50</h3>
+                <p class="text-xs text-[#5b7265]">Covers vocabulary, EN→KO, KO→EN, fill-in grammar, and situational conversations (Basic & Advanced)</p>
+              </div>
+              <div class="flex gap-1.5 text-xs font-bold">
+                ${[["all","All (50)"],["basic","Basic (35)"],["advanced","Advanced (15)"]].map(([k,lbl]) => `
+                  <button type="button" data-qfilter="${k}" class="px-3 py-1.5 rounded-xl ${quizFilter === k ? "bg-[#5c7c66] text-white" : "bg-white border border-[#d7e3d8] text-[#2f4338]"}">${lbl}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-3 max-h-[720px] overflow-y-auto custom-scroll pr-1">
+              ${list.map((q, idx) => {
+                const picked = state.quiz[q.id];
+                const answered = picked !== undefined;
+                return `
+                  <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-bold text-[#344a3f]">Q${idx + 1} · ${esc(q.section)}</span>
+                      <button type="button" data-speak="${esc(q.answer)}" class="text-[#5c7c66] font-semibold hover:underline">🔊 Listen</button>
+                    </div>
+                    <p class="text-sm font-semibold font-kr">${esc(q.prompt)}</p>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                      ${q.options.map((opt) => {
+                        let cls = "bg-white border-[#d7e3d8] hover:bg-[#e6efe8]";
+                        if (answered) {
+                          if (opt === q.answer) cls = "bg-[#d8ead9] border-[#5c7c66] font-bold text-[#1f4629]";
+                          else if (opt === picked) cls = "bg-[#f8e2e0] border-[#b7655e] text-[#7c322b]";
+                        }
+                        return `
+                          <button type="button" data-qid="${esc(q.id)}" data-qopt="${esc(opt)}" data-qans="${esc(q.answer)}"
+                            class="quiz-opt text-left px-3.5 py-2.5 rounded-xl border text-sm font-kr ${cls}">
+                            ${esc(opt)}
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                    ${answered ? `<div class="text-xs rounded-xl bg-white border border-[#d7e3d8] px-3 py-2 text-[#2f4338]">${esc(q.explain)}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTranslateTab(lesson) {
+        const bank = buildTranslate70(lesson);
+        const list = bank.filter((r) => (transFilter === "all" || r.level === transFilter) && (transDir === "all" || r.dir === transDir));
+        const checkedCount = bank.filter((r) => state.transCheck[r.key]).length;
+
+        return `
+          <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#344a3f]">2. Translation Drills (70) · Self-Checked ${checkedCount}/70</h3>
+                <p class="text-xs text-[#5b7265]">EN→KO and KO→EN practice sentences with Basic & Advanced sections</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                ${[["all","All"],["basic","Basic"],["advanced","Advanced"]].map(([k,lbl]) => `
+                  <button type="button" data-tfilter="${k}" class="px-3 py-1.5 rounded-xl ${transFilter === k ? "bg-[#5c7c66] text-white" : "bg-white border border-[#d7e3d8] text-[#2f4338]"}">${lbl}</button>
+                `).join("")}
+                <button type="button" id="cycleTransDirBtn" class="px-3 py-1.5 rounded-xl bg-[#e6efe8] text-[#344a3f]">
+                  ${transDir === "all" ? "Both Directions" : transDir === "en2ko" ? "EN → KO" : "KO → EN"}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3 max-h-[720px] overflow-y-auto custom-scroll pr-1">
+              ${list.map((r) => {
+                const inputVal = state.transInput[r.key] || "";
+                const revealed = !!state.transReveal[r.key];
+                const checked = !!state.transCheck[r.key];
+                return `
+                  <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#344a3f]">
+                      <span>#${r.num} · ${r.dir === "en2ko" ? "EN → KO" : "KO → EN"} · ${r.level.toUpperCase()}</span>
+                      <button type="button" data-speak="${esc(r.answer)}" class="text-[#5c7c66] hover:underline">🔊 Audio</button>
+                    </div>
+                    <p class="text-sm font-semibold font-kr">${esc(r.source)}</p>
+                    <input type="text" data-tkey="${esc(r.key)}" value="${esc(inputVal)}" placeholder="Write your translation..."
+                      class="trans-input w-full rounded-xl border border-[#d7e3d8] bg-white px-3.5 py-2 text-sm font-kr focus:outline-none focus:ring-2 focus:ring-[#5c7c66]" />
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <button type="button" data-treveal="${esc(r.key)}" class="px-3 py-1 rounded-lg bg-white border border-[#d7e3d8] text-[#344a3f] font-semibold">
+                        ${revealed ? "Hide Answer" : "Reveal Answer"}
+                      </button>
+                      <button type="button" data-tcheck="${esc(r.key)}" class="px-3 py-1 rounded-lg font-semibold ${
+                        checked ? "bg-[#5c7c66] text-white" : "bg-[#e6efe8] text-[#344a3f]"
+                      }">
+                        ${checked ? "✓ Checked" : "Mark Self-Checked"}
+                      </button>
+                    </div>
+                    ${revealed ? `
+                      <div class="text-xs rounded-xl bg-white border border-[#d7e3d8] px-3 py-2 space-y-1">
+                        <div class="font-bold font-kr text-[#265332]">${esc(r.answer)}</div>
+                        <div class="text-[#5b7265]">${esc(r.hint)}</div>
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderListeningTab(lesson) {
+        const bank = buildListening30(lesson);
+        const list = bank.filter((item) => listenFilter === "all" || item.level === listenFilter);
+        const item = list[listenIdx % list.length] || bank[0];
+        const picked = state.listen[item.id];
+        const plays = state.listenPlays[item.id] || 0;
+
+        return `
+          <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#344a3f]">3. Listening Comprehension (30 · ko-KR)</h3>
+                <p class="text-xs text-[#5b7265]">Listen to the Korean audio and choose the matching English meaning</p>
+              </div>
+              <div class="flex gap-1.5 text-xs font-bold">
+                ${[["all","All (30)"],["basic","Basic (20)"],["advanced","Advanced (10)"]].map(([k,lbl]) => `
+                  <button type="button" data-lfilter="${k}" class="px-3 py-1.5 rounded-xl ${listenFilter === k ? "bg-[#5c7c66] text-white" : "bg-white border border-[#d7e3d8] text-[#2f4338]"}">${lbl}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#344a3f]">Item ${(listenIdx % list.length) + 1} / ${list.length} · ${item.level.toUpperCase()} · Plays: ${plays}</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-speak="${esc(item.kr)}" data-rate="0.9" data-lid="${esc(item.id)}" class="px-4 py-2 rounded-xl bg-[#5c7c66] text-white text-xs font-bold">🔊 Play</button>
+                  <button type="button" data-speak="${esc(item.kr)}" data-rate="0.65" data-lid="${esc(item.id)}" class="px-4 py-2 rounded-xl bg-white border border-[#d7e3d8] text-[#344a3f] text-xs font-bold">🐢 Slow</button>
+                  <button type="button" id="toggleTranscriptBtn" class="px-3.5 py-2 rounded-xl bg-white border border-[#d7e3d8] text-xs font-bold text-[#344a3f]">
+                    ${showTranscript ? "Hide Transcript" : "Show Transcript"}
+                  </button>
+                </div>
+              </div>
+
+              ${showTranscript
+                ? `<div class="rounded-xl bg-white border border-[#d7e3d8] p-4 font-kr text-lg font-bold text-[#344a3f]">${esc(item.kr)}</div>`
+                : `<div class="rounded-xl bg-white border border-dashed border-[#b8ccb9] p-5 text-center text-sm text-[#5b7265]">Press Play to listen to the Korean prompt, then choose its English meaning.</div>`
+              }
+
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                ${item.options.map((opt) => {
+                  let cls = "bg-white border-[#d7e3d8] hover:bg-[#e6efe8]";
+                  if (picked) {
+                    if (opt === item.en) cls = "bg-[#d8ead9] border-[#5c7c66] font-bold text-[#1f4629]";
+                    else if (opt === picked) cls = "bg-[#f8e2e0] border-[#b7655e] text-[#7c322b]";
+                  }
+                  return `<button type="button" data-lid="${esc(item.id)}" data-lopt="${esc(opt)}" data-lans="${esc(item.en)}" class="listen-opt text-left px-4 py-3 rounded-xl border text-sm ${cls}">${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+
+              <div class="flex justify-between pt-1">
+                <button type="button" id="prevListenBtn" class="px-4 py-2 rounded-xl bg-white border border-[#d7e3d8] text-[#344a3f] text-xs font-bold">← Previous</button>
+                <button type="button" id="nextListenBtn" class="px-4 py-2 rounded-xl bg-[#5c7c66] text-white text-xs font-bold">Next →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFillTab(lesson) {
+        const bank = buildFill30(lesson);
+        const checked = bank.filter((f) => state.fillChecked[f.id]).length;
+
+        return `
+          <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#344a3f]">4. Fill-in-the-Blank (30) · Checked ${checked}/30</h3>
+                <p class="text-xs text-[#5b7265]">Items 1–15: English prompt → type Korean · Items 16–30: Korean prompt → type English</p>
+              </div>
+              <button type="button" id="checkAllFillBtn" class="px-4 py-2 rounded-xl bg-[#5c7c66] text-white text-xs font-bold">Check All 30</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3 max-h-[720px] overflow-y-auto custom-scroll pr-1">
+              ${bank.map((f) => {
+                const val = state.fill[f.id] || "";
+                const done = !!state.fillChecked[f.id];
+                const ok = val.trim().toLowerCase() === f.answer.toLowerCase();
+                return `
+                  <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold text-[#344a3f]">
+                      <span>#${f.num} · ${f.dir === "en2ko" ? "EN → KO" : "KO → EN"}</span>
+                      ${f.dir === "ko2en" ? `<button type="button" data-speak="${esc(f.prompt)}" class="text-[#5c7c66] hover:underline">🔊</button>` : ""}
+                    </div>
+                    <div class="text-sm font-semibold font-kr">${esc(f.prompt)}</div>
+                    <div class="flex gap-2">
+                      <input type="text" data-fid="${esc(f.id)}" value="${esc(val)}" placeholder="${esc(f.placeholder)}"
+                        class="fill-input flex-1 rounded-xl border px-3 py-2 text-sm font-kr focus:outline-none focus:ring-2 focus:ring-[#5c7c66] ${
+                          done ? (ok ? "border-[#5c7c66] bg-[#e6f2e7]" : "border-[#b7655e] bg-[#fdf0ef]") : "border-[#d7e3d8] bg-white"
+                        }" />
+                      <button type="button" data-fcheck="${esc(f.id)}" data-fans="${esc(f.answer)}" class="px-3 py-2 rounded-xl bg-white border border-[#d7e3d8] text-[#344a3f] text-xs font-bold">Check</button>
+                    </div>
+                    ${done ? `<div class="text-xs ${ok ? "text-[#265332]" : "text-[#863a33]"}">Answer: <strong class="font-kr">${esc(f.answer)}</strong></div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderVocabGrammarTab(lesson) {
+        const categories = ["all", ...Array.from(new Set(lesson.vocab.map((v) => v[2])))];
+        const q = searchQuery.trim().toLowerCase();
+        const rows = lesson.vocab.filter((v) => {
+          const catOk = vocabCat === "all" || v[2] === vocabCat;
+          const qOk = !q || v[0].toLowerCase().includes(q) || v[1].toLowerCase().includes(q) || v[2].toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        return `
+          <div class="space-y-5">
+            <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-[#344a3f]">5a. Vocabulary (${rows.length} / ${lesson.vocab.length})</h3>
+                <span class="text-xs text-[#5b7265]">Complete document vocabulary for Lesson ${lesson.id}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${categories.map((cat) => `
+                  <button type="button" data-vcat="${esc(cat)}" class="px-3 py-1 rounded-full text-xs font-bold ${
+                    vocabCat === cat ? "bg-[#5c7c66] text-white" : "bg-[#e6efe8] text-[#344a3f]"
+                  }">${cat === "all" ? "All Categories" : esc(cat)}</button>
+                `).join("")}
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-[#e6efe8] text-[#344a3f] text-xs">
+                      <th class="p-3 rounded-tl-xl">Korean</th>
+                      <th class="p-3">English</th>
+                      <th class="p-3">Category</th>
+                      <th class="p-3 rounded-tr-xl text-center">Audio</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#e6efe8] bg-white">
+                    ${rows.map((v) => `
+                      <tr>
+                        <td class="p-3 font-bold font-kr">${esc(v[0])}</td>
+                        <td class="p-3 text-[#2f4338]">${esc(v[1])}</td>
+                        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-xs bg-[#f3f6f1] border border-[#d7e3d8] text-[#5b7265]">${esc(v[2])}</span></td>
+                        <td class="p-3 text-center"><button type="button" data-speak="${esc(v[0])}" class="px-2.5 py-1 rounded-lg bg-[#e6efe8] text-xs">🔊</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-3">
+              <h3 class="text-lg font-extrabold text-[#344a3f]">5b. Grammar Notes & Examples</h3>
+              <div class="grid md:grid-cols-2 gap-3.5">
+                ${lesson.grammar.map((g) => `
+                  <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold font-kr text-[#344a3f]">${esc(g[0])}</span>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full bg-white border border-[#d7e3d8] text-[#5b7265] font-semibold">${esc(g[1])}</span>
+                    </div>
+                    <p class="text-sm text-[#5b7265] leading-relaxed">${esc(g[2])}</p>
+                    <div class="rounded-xl bg-white border border-[#d7e3d8] p-3 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-bold font-kr text-sm">${esc(g[3])}</div>
+                        <div class="text-xs text-[#5b7265]">${esc(g[4])}</div>
+                      </div>
+                      <button type="button" data-speak="${esc(g[3])}" class="px-2.5 py-1 rounded-lg bg-[#e6efe8] text-xs">🔊</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderConversationsTab(lesson) {
+        const full = getConversations50(lesson);
+        const list = full.filter((c) => convFilter === "all" || c.level === convFilter);
+
+        return `
+          <div class="sage-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#344a3f]">6. Topic Conversations (50) · Showing ${list.length}</h3>
+                <p class="text-xs text-[#5b7265]">Basic, Elementary–Pre-Intermediate, Intermediate, and Advanced</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                ${[["all","All (50)"],["basic","Basic"],["elementary","Elementary"],["intermediate","Intermediate"],["advanced","Advanced"]].map(([k,lbl]) => `
+                  <button type="button" data-cfilter="${k}" class="px-3 py-1.5 rounded-xl ${convFilter === k ? "bg-[#5c7c66] text-white" : "bg-white border border-[#d7e3d8] text-[#2f4338]"}">${lbl}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3 max-h-[720px] overflow-y-auto custom-scroll pr-1">
+              ${list.map((c, idx) => `
+                <div class="rounded-2xl bg-[#f3f6f1] border border-[#d7e3d8] p-4 flex items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white border border-[#d7e3d8] text-[#5b7265]">#${idx + 1} · ${esc(c.level)}</span>
+                    <div class="text-sm font-bold font-kr">${esc(c.kr)}</div>
+                    <div class="text-xs text-[#5b7265]">${esc(c.en)}</div>
+                  </div>
+                  <button type="button" data-speak="${esc(c.kr)}" class="px-3 py-2 rounded-xl bg-white border border-[#d7e3d8] text-xs shrink-0">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // Rendering & Event Delegation
+      // -----------------------------------------------------------------------
+      function renderAll() {
+        renderHeaderStats();
+        renderSidebar();
+        renderLessonBanner();
+        renderTabs();
+        renderWorkspace();
+      }
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        // Capture before any stats/sidebar/header updates can change document layout.
+        if (
+          btn.classList.contains("quiz-opt") ||
+          btn.classList.contains("listen-opt") ||
+          btn.dataset.tcheck || btn.dataset.fcheck ||
+          btn.dataset.treveal || btn.id === "checkAllFillBtn"
+        ) {
+          pendingScrollSnapshot = captureScrollPosition();
+        }
+
+        if (btn.id === "drawerToggleBtn") {
+          document.getElementById("lessonSidebar").classList.toggle("hidden");
+          return;
+        }
+        if (btn.id === "resetToggleBtn") {
+          document.getElementById("resetBar").classList.toggle("hidden");
+          return;
+        }
+        if (btn.id === "cancelResetBtn") {
+          document.getElementById("resetBar").classList.add("hidden");
+          return;
+        }
+        if (btn.id === "confirmResetBtn") {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+          state = { ...DEFAULT_STATE };
+          document.getElementById("resetBar").classList.add("hidden");
+          renderAll();
+          toast("Progress reset.");
+          return;
+        }
+        if (btn.id === "toggleCompleteBtn") {
+          const id = state.lessonId;
+          if (state.completed.includes(id)) {
+            state.completed = state.completed.filter((x) => x !== id);
+            toast(`Lesson ${id} unmarked.`);
+          } else {
+            state.completed.push(id);
+            toast(`Lesson ${id} marked completed.`);
+          }
+          saveState();
+          renderAll();
+          return;
+        }
+        if (btn.dataset.lesson) {
+          state.lessonId = Number(btn.dataset.lesson);
+          vocabCat = "all";
+          listenIdx = 0;
+          showTranscript = false;
+          if (window.innerWidth < 1024) {
+            document.getElementById("lessonSidebar").classList.add("hidden");
+          }
+          saveState();
+          renderAll();
+          return;
+        }
+        if (btn.dataset.tab) {
+          state.tab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.speak) {
+          const rate = Number(btn.dataset.rate || "0.9");
+          const lid = btn.dataset.lid || null;
+          speakKo(btn.dataset.speak, rate, lid);
+          if (lid) renderWorkspace();
+          return;
+        }
+        if (btn.dataset.vcat) {
+          vocabCat = btn.dataset.vcat;
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.qfilter) {
+          quizFilter = btn.dataset.qfilter;
+          renderWorkspace();
+          return;
+        }
+        if (btn.classList.contains("quiz-opt")) {
+          state.quiz[btn.dataset.qid] = btn.dataset.qopt;
+          saveState();
+          renderHeaderStats();
+          renderSidebar();
+          renderLessonBanner();
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.tfilter) {
+          transFilter = btn.dataset.tfilter;
+          renderWorkspace();
+          return;
+        }
+        if (btn.id === "cycleTransDirBtn") {
+          transDir = transDir === "all" ? "en2ko" : transDir === "en2ko" ? "ko2en" : "all";
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.treveal) {
+          const k = btn.dataset.treveal;
+          state.transReveal[k] = !state.transReveal[k];
+          saveState();
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.tcheck) {
+          const k = btn.dataset.tcheck;
+          state.transCheck[k] = !state.transCheck[k];
+          saveState();
+          renderHeaderStats();
+          renderSidebar();
+          renderLessonBanner();
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.lfilter) {
+          listenFilter = btn.dataset.lfilter;
+          listenIdx = 0;
+          showTranscript = false;
+          renderWorkspace();
+          return;
+        }
+        if (btn.id === "toggleTranscriptBtn") {
+          showTranscript = !showTranscript;
+          renderWorkspace();
+          return;
+        }
+        if (btn.id === "prevListenBtn") {
+          listenIdx = Math.max(0, listenIdx - 1);
+          showTranscript = false;
+          renderWorkspace();
+          return;
+        }
+        if (btn.id === "nextListenBtn") {
+          listenIdx += 1;
+          showTranscript = false;
+          renderWorkspace();
+          return;
+        }
+        if (btn.classList.contains("listen-opt")) {
+          state.listen[btn.dataset.lid] = btn.dataset.lopt;
+          saveState();
+          renderHeaderStats();
+          renderSidebar();
+          renderLessonBanner();
+          renderWorkspace();
+          return;
+        }
+        if (btn.dataset.fcheck) {
+          state.fillChecked[btn.dataset.fcheck] = true;
+          saveState();
+          renderHeaderStats();
+          renderSidebar();
+          renderLessonBanner();
+          renderWorkspace();
+          return;
+        }
+        if (btn.id === "checkAllFillBtn") {
+          buildFill30(getLesson()).forEach((f) => {
+            state.fillChecked[f.id] = true;
+          });
+          saveState();
+          renderHeaderStats();
+          renderSidebar();
+          renderLessonBanner();
+          renderWorkspace();
+          toast("Checked all 30 fill-in-the-blank items.");
+          return;
+        }
+        if (btn.dataset.cfilter) {
+          convFilter = btn.dataset.cfilter;
+          renderWorkspace();
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        const el = e.target;
+        if (el.id === "globalSearchInput") {
+          searchQuery = el.value;
+          renderSidebar();
+          if (state.tab === "vocab") renderWorkspace();
+        } else if (el.classList.contains("trans-input")) {
+          state.transInput[el.dataset.tkey] = el.value;
+          saveState();
+        } else if (el.classList.contains("fill-input")) {
+          state.fill[el.dataset.fid] = el.value;
+          saveState();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
